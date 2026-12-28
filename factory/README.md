@@ -34,3 +34,6 @@ Four per video. The first is the hook, the last is the payoff. An end card is ad
 | file | ext (text), bad 0-1 (broken or playable file) |
 
 New pictures go in `W` in `build/engine.html`: a function `(t, v)` that draws around 0,0 within about 860 x 700.
+
+## After scheduling
+`python3 mark.py <id> <Lisbon time> instagram=buffer:<post> tiktok=buffer:<post> youtube=zernio:<post>`
