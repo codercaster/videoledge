@@ -1,23 +1,28 @@
 import sys,json,base64,subprocess,threading,http.server,functools,os,numpy as np,soundfile as sf
 from scipy.signal import resample_poly
-sys.path.insert(0,'../reel'); from specs import V
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+LIB={f"{v['n']:02d}-{v['id']}":v for v in json.load(open('library.json'))}
+CTA=dict(vo='Follow for one fix every day.',l1='ONE FIX',l2='EVERY DAY',btn='FOLLOW')
+V={k:dict(pal=v['pal'],s=[dict(a={},b=s.get('a') or {},badge=None)|{q:x for q,x in s.items() if x is not None} for s in v['scenes']],cta=CTA|(v.get('cta') or {}),n=v['n']) for k,v in LIB.items()}
 from playwright.sync_api import sync_playwright
-SR=48000; mode=sys.argv[1]; ids=[i for i in V if len(sys.argv)<3 or i[:2] in sys.argv[2].split(',')]
-os.makedirs('vo',exist_ok=True); K=None
+SR=48000; mode=sys.argv[1]; want=sys.argv[2].split(',') if len(sys.argv)>2 else None
+ids=[i for i in V if want is None or i.split('-',1)[1] in want or i.split('-',1)[0] in want]
+assert want is None or len(ids)==len(want),'some ids are not in library.json'
+os.makedirs('vo',exist_ok=True);os.makedirs('../videos',exist_ok=True); K=None
 def voice(n,t):
     global K; f=f'vo/{n}.wav'; tf=f'vo/{n}.txt'
     if not(os.path.exists(f) and open(tf).read()==t):
         if K is None:
-            from kokoro_onnx import Kokoro; K=Kokoro('../reel/tts/kokoro.onnx','../reel/tts/voices.bin')
+            from kokoro_onnx import Kokoro; K=Kokoro('tts/kokoro.onnx','tts/voices.bin')
         a,s=K.create(t,voice='af_heart',speed=1.12,lang='en-us');i=np.where(abs(a)>.012)[0];a=a[max(0,i[0]-200):i[-1]+1500];sf.write(f,a,s);open(tf,'w').write(t)
     a,s=sf.read(f);return resample_poly(a,2,1)
 def build(i):
-    s=V[i];vs=[voice(f'{i[:2]}-{k}',q['vo']) for k,q in enumerate(s['s'])]+[voice('cta','Follow for one fix every day.')]
+    s=V[i];vs=[voice(f'{i}-{k}',q['vo']) for k,q in enumerate(s['s'])]+[voice(f'{i}-cta',s['cta']['vo'])]
     t=[0];st=[]
     for k,a in enumerate(vs): st.append(t[-1]+(.1 if k==0 else .16)); t.append(st[-1]+len(a)/SR+(.22 if k<len(vs)-1 else .75))
-    return dict(pal=s['pal'],s=s['s'],t=t[:-1],end=round(t[-1]*30)/30),vs,st
+    return dict(pal=s['pal'],s=s['s'],cta=s['cta'],t=t[:-1],end=round(t[-1]*30)/30),vs,st
 def mix(i,spec,vs,st):
-    N=int(spec['end']*SR);rng=np.random.default_rng(int(i[:2]));T=lambda d:np.arange(int(d*SR))/SR;vo=np.zeros(N);fx=np.zeros(N);mu=np.zeros(N)
+    N=int(spec['end']*SR);rng=np.random.default_rng(V[i]['n']);T=lambda d:np.arange(int(d*SR))/SR;vo=np.zeros(N);fx=np.zeros(N);mu=np.zeros(N)
     def add(b,a,t,g=1):
         j=int(t*SR);n=min(len(a),N-j)
         if n>0:b[j:j+n]+=a[:n]*g
@@ -26,7 +31,7 @@ def mix(i,spec,vs,st):
     q=T(.45);hit=np.sin(2*np.pi*np.cumsum(45+90*np.exp(-q*22))/SR)*np.exp(-q*8);q=T(.5);ding=np.sin(2*np.pi*1318*q)*np.exp(-q*8)
     add(fx,hit,0,.4)
     for k,t in enumerate(spec['t'][1:]): add(fx,click,t+.05,.4); add(fx,ding if k==len(spec['t'])-2 else hit,t+.3,.08 if k==len(spec['t'])-2 else .22)
-    p=int(i[:2]);b=60/[118,124,112,128,104][p%5];root=[55,49,58.27,51.91,61.74][p%5];pat=[[1,1,1.189,.891],[1,1.335,1.498,1.335],[1,.891,.794,.891]][p%3];n=0
+    p=V[i]['n'];b=60/[118,124,112,128,104][p%5];root=[55,49,58.27,51.91,61.74][p%5];pat=[[1,1,1.189,.891],[1,1.335,1.498,1.335],[1,.891,.794,.891]][p%3];n=0
     while n*b/2<spec['end']-.4:
         t=n*b/2;f=root*pat[(n//8)%4]
         if n%2==0: q=T(.22);add(mu,np.sin(2*np.pi*np.cumsum(48+70*np.exp(-q*40))/SR)*np.exp(-q*16),t,.5)
@@ -50,7 +55,7 @@ with sync_playwright() as p:
             mix(i,spec,vs,st);tmp=f'vo/{i}.mp4'
             f=subprocess.Popen(f'ffmpeg -y -v error -f image2pipe -c:v mjpeg -framerate 30 -i - -i vo/{i}.mix.wav -vf scale=out_color_matrix=bt709:out_range=tv,format=yuv420p -c:v libx264 -crf 18 -preset veryfast -colorspace bt709 -color_primaries bt709 -color_trc bt709 -af loudnorm=I=-14:TP=-1.5:LRA=9 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart {tmp}'.split(),stdin=subprocess.PIPE)
             for n in range(round(spec['end']*30)): f.stdin.write(base64.b64decode(g.evaluate('t=>grab(t)',n/30)))
-            f.stdin.close();assert f.wait()==0;os.replace(tmp,f'out/{i}.mp4');print(i,spec['end'],'s ok',flush=True)
+            f.stdin.close();assert f.wait()==0;os.replace(tmp,f'../videos/{i}.mp4');subprocess.run(['ffmpeg','-y','-v','error','-ss','1.6','-i',f'../videos/{i}.mp4','-frames:v','1','-vf','scale=432:-2','-q:v','4',f'../videos/{i}.jpg'],check=True);print(i,spec['end'],'s ok',flush=True)
     if sheet:
         import cv2
         for n in range(0,len(sheet),5): cv2.imwrite(f'sheet{n//5}.jpg',np.vstack(sheet[n:n+5]))

@@ -1,0 +1,4 @@
+factory/tts/
+factory/vo/
+factory/sheet*.jpg
+__pycache__/
