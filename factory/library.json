@@ -57,6 +57,18 @@
   {"vo": "Two mics, and your podcast sounds hollow?", "h": "SOUNDS|HOLLOW?", "w": "mics", "a": {"d": 0.35, "m": 0.75}, "b": {"d": 0.35, "m": 0.75}, "badge": "TWO MICS"},
   {"vo": "Each mic is hearing both people.", "h": "BOTH HEAR|BOTH", "w": "mics", "a": {"d": 0.35, "m": 0.75, "x": 1}, "b": {"d": 0.35, "m": 0.75, "x": 1}, "badge": "THAT'S THE ECHO"},
   {"vo": "Use the three to one rule.", "h": "USE THE|RULE", "w": "number", "a": {"t": "3:1"}, "b": {}, "badge": "THREE TO ONE"},
-  {"vo": "Mic one hand from your mouth. The next mic, three hands away.", "h": "1 HAND|3 HANDS", "w": "mics", "a": {"d": 0.35, "m": 0.75}, "b": {"d": 1, "m": 0.3}, "badge": "CLEAN SOUND"}]}
+  {"vo": "Mic one hand from your mouth. The next mic, three hands away.", "h": "1 HAND|3 HANDS", "w": "mics", "a": {"d": 0.35, "m": 0.75}, "b": {"d": 1, "m": 0.3}, "badge": "CLEAN SOUND"}]},
+
+{"n": 11, "id": "recording-crash", "kind": "teach", "status": "ready", "title": "OBS crashed and your recording won't open? Change this", "caption": "A crash can leave a normal MP4 that won't open. In OBS, go to Settings, Output, Recording and pick MKV or Hybrid MP4. If OBS or the PC goes down, you keep what was already recorded.", "tags": "#obsstudio #obs #streamer #screenrecording #contentcreator", "pal": 2, "sources": ["https://obsproject.com/kb/hybrid-mp4"], "posts": {}, "scenes": [
+  {"vo": "O B S crashed. And now your recording won't open.", "h": "WON'T|OPEN?", "w": "file", "a": {"ext": ".MP4", "bad": 1}, "b": {"ext": ".MP4", "bad": 1}, "badge": "AFTER A CRASH"},
+  {"vo": "A normal MP4 needs a proper ending. A crash skips it.", "h": "NO PROPER|ENDING", "w": "file", "a": {"ext": ".MP4", "bad": 1}, "b": {"ext": ".MP4", "bad": 1}, "badge": "FILE BROKEN"},
+  {"vo": "Go to Settings, Output, Recording.", "h": "CHANGE|THIS", "w": "steps", "a": {"l": ["SETTINGS", "OUTPUT", "RECORDING"]}, "b": {"l": ["SETTINGS", "OUTPUT", "RECORDING"]}, "badge": null},
+  {"vo": "Pick M K V, or Hybrid M P 4. A crash won't take the whole show.", "h": "PICK|MKV", "w": "file", "a": {"ext": ".MKV", "bad": 0}, "b": {"ext": ".MKV", "bad": 0}, "badge": "OR HYBRID MP4"}]},
+
+{"n": 12, "id": "promo-streaming-lighting-glasses", "kind": "promo", "status": "ready", "title": "Glasses on stream? Get the ring light out of them", "caption": "Ring light in your glasses? Raise the light 20 to 30 cm and point it down. The reflection drops out of your lenses. Same light, no new gear.\n\nThe full Streaming Lighting guide: 22 pages, one picture per step, €14.99. videoledge.com", "tags": "#streaminglights #twitchstreamer #contentcreator #streamsetup #lighting", "pal": 3, "cta": {"vo": "The full guide is at video ledge dot com.", "l1": "FULL GUIDE", "l2": "€14.99", "btn": "GET IT"}, "sources": ["https://videoledge.com"], "posts": {}, "scenes": [
+  {"vo": "Can everyone see your ring light in your glasses?", "h": "RING LIGHT|EYES?", "w": "person", "a": {"light": 1, "glasses": 1, "glare": 1}, "b": {"light": 1, "glasses": 1, "glare": 1}, "badge": "ON EVERY CALL"},
+  {"vo": "Don't take them off. Move the light.", "h": "KEEP THE|GLASSES", "w": "person", "a": {"light": 1, "glasses": 1, "glare": 1}, "b": {"light": 1, "glasses": 1, "glare": 1}, "badge": "MOVE THE LIGHT"},
+  {"vo": "Raise it twenty to thirty centimetres, and point it down.", "h": "RAISE|IT", "w": "person", "a": {"light": 1, "glasses": 1, "glare": 1}, "b": {"light": 1, "glasses": 1, "glare": 0}, "badge": "20 TO 30 CM"},
+  {"vo": "Want the whole setup? Twenty two pages, one picture per step.", "h": "THE FULL|SETUP", "w": "number", "a": {"t": "22"}, "b": {"t": "22"}, "badge": "PAGES, STEP BY STEP"}]}
 
 ]

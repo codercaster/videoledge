@@ -18,10 +18,10 @@ Four per video. The first is the hook, the last is the payoff. An end card is ad
 
 | w | values |
 |---|---|
-| person | noise 0-1, light 0-1, lamp .5-1 (distance), shadow 0-1, tint -1 orange to 1 blue, wob 1 |
+| person | glasses 1, glare 1 (light in the lenses) to 0, noise 0-1, light 0-1, lamp .5-1 (distance), shadow 0-1, tint -1 orange to 1 blue, wob 1 |
 | sync | off: ms between picture and sound, 0 shows IN SYNC |
 | clap | none |
-| number | n (counts up; positive shows "4x", negative shows "-12") or t (text such as "1/50") |
+| number | t (text such as "1/50", "22", "5600K") or n (counts up; 4 shows "4x", -12 shows "-12") |
 | stats | k: -1 all red, 0 dropped, 1 skipped, 2 missed (the OBS stats panel) |
 | room | d .12 (near the wall) to .62 |
 | meter | db -60 to 0 (level meter and gain knob) |
@@ -31,5 +31,6 @@ Four per video. The first is the hook, the last is the payoff. An end card is ad
 | atem | usb 0-1, cut 1 (ATEM Mini with four cameras) |
 | steps | l: exactly three short words |
 | mics | d .35-1 (people apart), m 0-1 (mic distance), x 1 (sound spilling over) |
+| file | ext (text), bad 0-1 (broken or playable file) |
 
 New pictures go in `W` in `build/engine.html`: a function `(t, v)` that draws around 0,0 within about 860 x 700.
