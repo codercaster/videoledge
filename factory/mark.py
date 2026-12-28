@@ -10,4 +10,4 @@ def save(L):
         o+=h[:-1]+', "scenes": [\n'+',\n'.join('  '+json.dumps(s,ensure_ascii=False) for s in v['scenes'])+']}'+(',' if a<len(L)-1 else '')+'\n\n'
     open('library.json','w').write(o+']\n')
 if __name__=='__main__':
-    L=load();v=next(v for v in L if v['id']==sys.argv[1]);v.update(status='scheduled',slot=sys.argv[2]);v['posts'].update(p.split('=',1) for p in sys.argv[3:]);save(L);print(v['id'],v['slot'],v['posts'])
+    L=load();v=next(v for v in L if v['id']==sys.argv[1]);v.update(status='scheduled',slot=sys.argv[2]);v.pop('plan',None);v['posts'].update(p.split('=',1) for p in sys.argv[3:]);save(L);print(v['id'],v['slot'],v['posts'])

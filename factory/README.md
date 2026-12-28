@@ -37,3 +37,10 @@ New pictures go in `W` in `build/engine.html`: a function `(t, v)` that draws ar
 
 ## After scheduling
 `python3 mark.py <id> <Lisbon time> instagram=buffer:<post> tiktok=buffer:<post> youtube=zernio:<post>`
+
+## The plan
+Every ready video has a `plan`: the Lisbon time it is meant for. The tracker page shows it, so keep both the same.
+- When filling tomorrow, use the videos whose `plan` is tomorrow, at that time. Do not pick others.
+- After adding new ready videos, run `python3 plan.py`: it gives each new teaching video the next free time and prints the plan.
+- A promo video gets its `plan` by hand, on the first 17:00 with nothing scheduled, drafted or planned.
+- On the tracker, write the same time in `reels/<id>` as `plan`, in UTC, such as `2026-12-30T08:30:00Z`. Do this for every new or moved video.
