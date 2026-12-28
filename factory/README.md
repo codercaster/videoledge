@@ -32,6 +32,8 @@ Four per video. The first is the hook, the last is the payoff. An end card is ad
 | steps | l: exactly three short words |
 | mics | d .35-1 (people apart), m 0-1 (mic distance), x 1 (sound spilling over) |
 | file | ext (text), bad 0-1 (broken or playable file) |
+| keyed | sp 1 (thick green edges around a keyed person) to 0 (clean) |
+| gap | d 0 (against the green screen, 20 cm) to 1 (1 m in front of it) |
 
 New pictures go in `W` in `build/engine.html`: a function `(t, v)` that draws around 0,0 within about 860 x 700.
 

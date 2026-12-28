@@ -23,9 +23,9 @@
   {"vo": "Take two steps forward, and bring the light with you.", "h": "TWO STEPS|FORWARD", "w": "room", "a": {"d": 0.12}, "b": {"d": 0.62}, "badge": "LIGHT COMES TOO"},
   {"vo": "The shadow falls out of frame. Same room. Same camera.", "h": "SHADOW|GONE", "w": "person", "a": {"shadow": 1, "light": 1}, "b": {"shadow": 0, "light": 1}, "badge": "SAME ROOM"}]},
 
-{"n": 5, "id": "mic-level", "kind": "teach", "status": "ready", "title": "Your mic is too loud. Aim for this number.", "caption": "Clipped audio cannot be repaired properly. Talk at your normal volume, lower the gain, and aim for peaks around -12 dB.", "tags": "#audiotips #microphone #podcasting #obsstudio #streamer", "pal": 4, "sources": [], "posts": {}, "plan": "2026-12-29T19:00", "scenes": [
-  {"vo": "If this turns red, your audio is ruined.", "h": "NEVER|RED", "w": "meter", "a": {"db": -1}, "b": {"db": 0}, "badge": "CLIPPING"},
-  {"vo": "No plugin can fix clipped sound.", "h": "CAN'T BE|FIXED", "w": "wave", "a": {"clip": 1}, "b": {"clip": 1}, "badge": "IT'S GONE"},
+{"n": 5, "id": "mic-level", "kind": "teach", "status": "ready", "title": "Your mic is too loud. Aim for this number.", "caption": "Clipped audio cannot be repaired properly. Talk at your normal volume, lower the gain, and aim for peaks around -12 dB.", "tags": "#audiotips #microphone #podcasting #obsstudio #streamer", "pal": 4, "sources": ["https://obsproject.com/kb/audio-mixer-technical-details"], "posts": {}, "plan": "2026-12-29T19:00", "scenes": [
+  {"vo": "If your mic hits the top, the sound breaks.", "h": "NEVER|RED", "w": "meter", "a": {"db": -1}, "b": {"db": 0}, "badge": "CLIPPING"},
+  {"vo": "Once it clips, no plugin brings it all back.", "h": "HARD TO|REPAIR", "w": "wave", "a": {"clip": 1}, "b": {"clip": 1}, "badge": "PEAKS ARE GONE"},
   {"vo": "Talk at your normal volume, and turn the gain down.", "h": "GAIN|DOWN", "w": "meter", "a": {"db": -1}, "b": {"db": -12}, "badge": "NORMAL VOICE"},
   {"vo": "Aim for peaks around minus twelve.", "h": "AIM|FOR", "w": "number", "a": {"n": -12}, "b": {}, "badge": "dB. THAT'S IT."}]},
 
@@ -75,6 +75,12 @@
 ]},
 
 {"n": 14, "id": "levels-streaming-setup", "kind": "teach", "format": "levels", "status": "idea", "plan": "2027-01-07T19:00", "title": "Streaming setup: Beginner, Advanced, Pro", "brief": "A table with three columns (Beginner, Advanced, Pro) and four rows: camera, light, sound, OBS settings. Rows appear one at a time, the full table holds at the end so people can pause and save it. Needs a new picture for tables. Use generic gear types, confirm every setting in an official source. Last line asks: which level are you?", "caption": "", "tags": "", "pal": 1, "sources": [], "posts": {}, "scenes": [
-]}
+]},
+
+{"n": 15, "id": "green-edges", "kind": "teach", "format": "problem", "status": "ready", "title": "Green edges around you? Your screen is too close", "caption": "Green edges around your hair? Your green screen is too close. Leave at least 1 m (3 ft) between you and the screen, and use a separate light on yourself. Still there? In the OBS Chroma Key filter, raise Key Color Spill Reduction.", "tags": "#greenscreen #chromakey #obsstudio #streamer #contentcreator", "pal": 0, "sources": ["https://www.elgato.com/us/en/explorer/products/green-screens/what-is-chroma-key/", "https://obsproject.com/kb/chroma-key-filter"], "posts": {}, "plan": "2027-01-01T08:30", "scenes": [
+  {"vo": "Green edges on you? Your screen is too close.", "h": "GREEN|EDGES?", "w": "keyed", "a": {"sp": 1}, "b": {"sp": 1}, "badge": "BAD CUTOUT"},
+  {"vo": "Light bounces off the screen and lands on you.", "h": "GREEN|BOUNCE", "w": "gap", "a": {"d": 0}, "b": {"d": 0}, "badge": "TOO CLOSE"},
+  {"vo": "Sit at least one meter in front of it.", "h": "MOVE|FORWARD", "w": "gap", "a": {"d": 0}, "b": {"d": 1}, "badge": "1 METER OR MORE"},
+  {"vo": "Some green left? Raise key color spill reduction in O B S.", "h": "CLEAN|EDGES", "w": "keyed", "a": {"sp": 0.55}, "b": {"sp": 0}, "badge": "SPILL REDUCTION"}]}
 
 ]
