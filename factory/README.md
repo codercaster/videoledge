@@ -52,3 +52,21 @@ Every YouTube post goes through Zernio, promos too. Buffer's free plan refuses a
 
 ## Series: 10 Minutes to Air
 Animated episodes with the same character, the same on-screen counters and a two-word vote at the end. They have `kind` series and no scenes: `make.py` does not build them. The source of each episode is in `series/epN` (voice.py records, ep.py draws; it needs `build/` with ep.html, the fonts and the logo, and `tts/`). They take a 19:00 slot instead of a teaching video. Do not write a new episode in the daily run: the votes come first.
+
+## Ideas with a reserved time
+`status` idea means an approved idea that is not made yet: it has a `brief`, no scenes and a `plan` that keeps its time free. It does not count as a ready video. Write and build it in the daily run at most two days before its `plan` (or earlier when new videos are needed), then set `status` to ready and keep the same `plan`. If it cannot be made well in time, use a ready video at that hour and move the idea to a later free time.
+
+## Openings
+For new videos only; finished ones stay as they are. Say the problem in 5 to 9 words, name one concrete thing, show what goes wrong, and put the key word in the first four words. Speak to "you". No greetings, no "in this video", no "it's not X, it's Y". Words a 13-year-old understands.
+
+## Formats
+Reels only. Every new video has a `format` in library.json; a video without one is `problem`.
+| format | what it is |
+|---|---|
+| problem | one thing goes wrong, one fix (the standard) |
+| before-after | the same picture, bad then good, with the one change in between |
+| countdown | three quick fixes for one situation, with a 1/3, 2/3, 3/3 counter always on screen |
+| choice | two options side by side, the viewer guesses, then the answer |
+| levels | one table with Beginner, Advanced and Pro, held at the end to save |
+
+When three or more new videos are made on the same day, one of them uses a format other than `problem`, a different one from last time. Compare formats only with videos more than 48 hours old and at least three of each; until then do not call a format better or worse.
