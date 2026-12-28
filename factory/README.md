@@ -47,3 +47,5 @@ Every ready video has a `plan`: the Lisbon time it is meant for. The tracker pag
 
 ## YouTube
 Every YouTube post goes through Zernio, promos too. Buffer's free plan refuses a YouTube post less than 24 hours after its last one. Finished promo reels that are not in library.json live in `videos/promo/<id>.mp4`.
+
+**YouTube title.** Zernio ignores its `title` field: the video title is the first line of `content`. So `content` = title, blank line, then the caption, the closing line and the tags. If the caption starts by repeating the title, drop the repeated part. This is part of every YouTube post.
