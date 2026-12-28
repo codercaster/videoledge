@@ -44,3 +44,6 @@ Every ready video has a `plan`: the Lisbon time it is meant for. The tracker pag
 - After adding new ready videos, run `python3 plan.py`: it gives each new teaching video the next free time and prints the plan.
 - A promo video gets its `plan` by hand, on the first 17:00 with nothing scheduled, drafted or planned.
 - On the tracker, write the same time in `reels/<id>` as `plan`, in UTC, such as `2026-12-30T08:30:00Z`. Do this for every new or moved video.
+
+## YouTube
+Every YouTube post goes through Zernio, promos too. Buffer's free plan refuses a YouTube post less than 24 hours after its last one. Finished promo reels that are not in library.json live in `videos/promo/<id>.mp4`.
