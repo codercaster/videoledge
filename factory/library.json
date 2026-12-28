@@ -71,7 +71,7 @@
   {"vo": "Raise it twenty to thirty centimetres, and point it down.", "h": "RAISE|IT", "w": "person", "a": {"light": 1, "glasses": 1, "glare": 1}, "b": {"light": 1, "glasses": 1, "glare": 0}, "badge": "20 TO 30 CM"},
   {"vo": "Want the whole setup? Twenty two pages, one picture per step.", "h": "THE FULL|SETUP", "w": "number", "a": {"t": "22"}, "b": {"t": "22"}, "badge": "PAGES, STEP BY STEP"}]},
 
-{"n": 13, "id": "series-10-minutes-ep1", "kind": "series", "status": "ready", "title": "10 Minutes to Air, Ep 1: nobody can hear the host", "caption": "You go live in 10 minutes. Nobody can hear the host. CABLE or SETTING? Comment one. The most votes write episode 2.", "tags": "#livestreaming #liveproduction #obsstudio #streamer #broadcast", "pal": 0, "sources": [], "posts": {}, "scenes": [
+{"n": 13, "id": "series-10-minutes-ep1", "kind": "series", "status": "scheduled", "title": "10 Minutes to Air, Ep 1: nobody can hear the host", "caption": "You go live in 10 minutes. Nobody can hear the host. CABLE or SETTING? Comment one. The most votes write episode 2.", "tags": "#livestreaming #liveproduction #obsstudio #streamer #broadcast", "pal": 0, "sources": [], "posts": {"instagram": "buffer:6b329bad308dc3a0c6325e52", "tiktok": "buffer:6b329bae61da62bb5d1d4628", "youtube": "zernio:6b329b97df4011191e5857ea"}, "slot": "2027-01-01T19:00", "scenes": [
 ]}
 
 ]
