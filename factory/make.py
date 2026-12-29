@@ -9,12 +9,13 @@ SR=48000; mode=sys.argv[1]; want=sys.argv[2].split(',') if len(sys.argv)>2 else 
 ids=[i for i in V if want is None or i.split('-',1)[1] in want or i.split('-',1)[0] in want]
 assert want is None or len(ids)==len(want),'some ids are not in library.json'
 os.makedirs('vo',exist_ok=True);os.makedirs('../videos',exist_ok=True); K=None
+VOICE=os.environ.get('VOICE','am_michael')  # one voice for every video
 def voice(n,t):
-    global K; f=f'vo/{n}.wav'; tf=f'vo/{n}.txt'
+    global K; f=f'vo/{VOICE}-{n}.wav'; tf=f'vo/{VOICE}-{n}.txt'
     if not(os.path.exists(f) and open(tf).read()==t):
         if K is None:
             from kokoro_onnx import Kokoro; K=Kokoro('tts/kokoro.onnx','tts/voices.bin')
-        a,s=K.create(t,voice='af_heart',speed=1.12,lang='en-us');i=np.where(abs(a)>.012)[0];a=a[max(0,i[0]-200):i[-1]+1500];sf.write(f,a,s);open(tf,'w').write(t)
+        a,s=K.create(t,voice=VOICE,speed=1.12,lang='en-us');i=np.where(abs(a)>.012)[0];a=a[max(0,i[0]-200):i[-1]+1500];sf.write(f,a,s);open(tf,'w').write(t)
     a,s=sf.read(f);return resample_poly(a,2,1)
 def build(i):
     s=V[i];vs=[voice(f'{i}-{k}',q['vo']) for k,q in enumerate(s['s'])]+[voice(f'{i}-cta',s['cta']['vo'])]

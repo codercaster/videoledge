@@ -89,3 +89,6 @@ When three or more new videos are made on the same day, one of them uses a forma
 Format `caption` is built by `loop.py`, not by make.py: `python3 loop.py test ID` (look at sheet0.jpg), then `python3 loop.py full ID`. The entry has no scenes; it has `loop` with `l1` and `l2` (the two title lines) and five `rows` of [name, wrong value, right value]. Eight seconds is right for this format, the 12 to 22 second check does not apply. The end joins the start, so it can repeat without a jump.
 The caption is the lesson: numbered steps with the exact menu names, under 1,800 characters with the closing line and the tags. Every value needs an official source. Its first 45 letters must still be unique.
 Counts as a teaching video. At most one a week until there are three with more than 48 hours, then compare with the other formats.
+
+## Voice
+One male voice for every new video, set by `VOICE` in make.py. Do not change it per video. Videos already scheduled keep the voice they have.
