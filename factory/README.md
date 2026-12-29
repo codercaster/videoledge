@@ -18,7 +18,7 @@ Four per video. The first is the hook, the last is the payoff. An end card is ad
 
 | w | values |
 |---|---|
-| person | glasses 1, glare 1 (light in the lenses) to 0, noise 0-1, light 0-1, lamp .5-1 (distance), shadow 0-1, tint -1 orange to 1 blue, wob 1 |
+| person | glasses 1, glare 1 (light in the lenses) to 0, noise 0-1, light 0-1, lamp .5-1 (distance), shadow 0-1, tint -1 orange to 1 blue, wob 1, flick 1 (dark flicker bars) to 0 |
 | sync | off: ms between picture and sound, 0 shows IN SYNC |
 | clap | none |
 | number | t (text such as "1/50", "22", "5600K") or n (counts up; 4 shows "4x", -12 shows "-12") |
@@ -34,6 +34,8 @@ Four per video. The first is the hook, the last is the payoff. An end card is ad
 | file | ext (text), bad 0-1 (broken or playable file) |
 | keyed | sp 1 (thick green edges around a keyed person) to 0 (clean) |
 | gap | d 0 (against the green screen, 20 cm) to 1 (1 m in front of it) |
+| usb | p 0 (plug in USB 2, picture frozen) to 1 (plug in USB 3, picture moving) |
+| duck | d 0 (game loud over the voice) or 1 (game drops while the voice speaks) |
 
 New pictures go in `W` in `build/engine.html`: a function `(t, v)` that draws around 0,0 within about 860 x 700.
 
