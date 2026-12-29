@@ -80,6 +80,12 @@ Reels only. Every new video has a `format` in library.json; a video without one 
 | before-after | the same picture, bad then good, with the one change in between |
 | countdown | three quick fixes for one situation, with a 1/3, 2/3, 3/3 counter always on screen |
 | choice | two options side by side, the viewer guesses, then the answer |
+| caption | eight seconds, no voice, text on screen; the full steps are in the caption |
 | levels | one table with Beginner, Advanced and Pro, held at the end to save |
 
 When three or more new videos are made on the same day, one of them uses a format other than `problem`, a different one from last time. Compare formats only with videos more than 48 hours old and at least three of each; until then do not call a format better or worse.
+
+## Eight-second caption videos
+Format `caption` is built by `loop.py`, not by make.py: `python3 loop.py test ID` (look at sheet0.jpg), then `python3 loop.py full ID`. The entry has no scenes; it has `loop` with `l1` and `l2` (the two title lines) and five `rows` of [name, wrong value, right value]. Eight seconds is right for this format, the 12 to 22 second check does not apply. The end joins the start, so it can repeat without a jump.
+The caption is the lesson: numbered steps with the exact menu names, under 1,800 characters with the closing line and the tags. Every value needs an official source. Its first 45 letters must still be unique.
+Counts as a teaching video. At most one a week until there are three with more than 48 hours, then compare with the other formats.
