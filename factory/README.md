@@ -91,4 +91,4 @@ The caption is the lesson: numbered steps with the exact menu names, under 1,800
 Counts as a teaching video. At most one a week until there are three with more than 48 hours, then compare with the other formats.
 
 ## Voice
-One male voice for every new video, set by `VOICE` in make.py. Do not change it per video. Videos already scheduled keep the voice they have.
+One male voice, am_puck, for every new video, set by `VOICE` in make.py. In the series the host has another one, am_michael. Do not change it per video. Videos already scheduled keep the voice they have.

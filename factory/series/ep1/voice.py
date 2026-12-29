@@ -15,6 +15,6 @@ L=[("hook","You go live in ten minutes. And nobody can hear the host."),
 out={}
 def trim(a): i=np.where(abs(a)>.012)[0];return a[max(0,i[0]-200):i[-1]+1500]
 for k,t in L:
-    a,s=K.create(t,voice='af_heart',speed=1.14,lang='en-us');a=trim(a);sf.write(f'vo/{k}.wav',a,s);out[k]=[t,round(len(a)/s,3)]
+    a,s=K.create(t,voice='am_puck',speed=1.12,lang='en-us');a=trim(a);sf.write(f'vo/{k}.wav',a,s);out[k]=[t,round(len(a)/s,3)]
 a,s=K.create("Blue seven.",voice='am_michael',speed=1.0,lang='en-us');a=trim(a);sf.write('vo/blue.wav',a,s);out['blue']=['Blue seven.',round(len(a)/s,3)]
 json.dump(out,open('vo/len.json','w'));print(out,sum(v[1] for v in out.values()))

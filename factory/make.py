@@ -9,7 +9,7 @@ SR=48000; mode=sys.argv[1]; want=sys.argv[2].split(',') if len(sys.argv)>2 else 
 ids=[i for i in V if want is None or i.split('-',1)[1] in want or i.split('-',1)[0] in want]
 assert want is None or len(ids)==len(want),'some ids are not in library.json'
 os.makedirs('vo',exist_ok=True);os.makedirs('../videos',exist_ok=True); K=None
-VOICE=os.environ.get('VOICE','am_michael')  # one voice for every video
+VOICE=os.environ.get('VOICE','am_puck')  # one voice for every video
 def voice(n,t):
     global K; f=f'vo/{VOICE}-{n}.wav'; tf=f'vo/{VOICE}-{n}.txt'
     if not(os.path.exists(f) and open(tf).read()==t):
