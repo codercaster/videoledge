@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/academy/broadcast/"><title>Lighting Lab • Videoledge Academy</title>
+<link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="labs.css"><link rel="stylesheet" href="lighting.css"><script defer src="portrait.js"></script><script defer src="lighting.js"></script></head><body>
+<header><div class="wrap bar"><a class="brand" href="/academy/"><i></i>video<b>ledge</b></a><span class="by">× CoderCaster</span><div class="spacer"></div><a href="labs.html">All labs</a><button id="shots">Setups</button></div></header>
+<main class="wrap"><div class="intro"><div><div class="label orange" id="step"></div><h1 id="title"></h1></div><div class="label" id="points"></div></div>
+<div class="grid"><section class="desk">
+<div class="view"><canvas width="720" height="450" id="face" aria-label="Studio portrait under the current lights"></canvas><span id="scene">CAM 01</span><span id="light">WB 5600 K</span><button id="compare" aria-pressed="false">Before</button></div>
+<div class="strip" id="tabs"><button>Key</button><button>Fill</button><button>Rim</button></div>
+<div class="adjust"><svg viewBox="-80 -80 160 160" id="plan" role="img" aria-label="Top view of the lights with the camera at the bottom"></svg><div id="knobs"></div></div></section>
+<section class="side"><div class="row"><span class="label orange">Lighting brief</span><button id="restart">Reset</button></div>
+<p id="brief"></p><ul id="tasks"></ul><div id="feedback" role="status"></div><div class="row"><button id="hint">Hint −15 XP</button><button class="primary" id="check">Check setup</button></div>
+<details><summary>Read the lighting plan</summary><p>The camera sits at the bottom. At 0° a lamp faces the subject from the camera. Negative angles move left of camera. Beyond 90° the lamp moves behind the subject. Height is the angle above eye level.</p><p>Key shapes the face, fill lifts shadows and rim outlines the subject. Set power to zero to switch a lamp off. With white balance fixed at 5600 K, lower temperatures appear warmer.</p><p>This stylised relief approximates light and shadows. Power is relative to each virtual lamp. The targets are creative choices for these briefs.</p></details></section></div>
+<footer><span>Lighting Lab · Studio simulation</span><a href="labs.html">View progress →</a></footer></main>
+<dialog id="modal"><div class="row"><h2>Lighting setups</h2><button id="close" aria-label="Close">✕</button></div><div id="menu"></div></dialog></body></html>
