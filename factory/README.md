@@ -36,6 +36,9 @@ Four per video. The first is the hook, the last is the payoff. An end card is ad
 | gap | d 0 (against the green screen, 20 cm) to 1 (1 m in front of it) |
 | usb | p 0 (plug in USB 2, picture frozen) to 1 (plug in USB 3, picture moving) |
 | duck | d 0 (game loud over the voice) or 1 (game drops while the voice speaks) |
+| ears | r 0 (headphones from behind, right side silent) to 1 (both sides) |
+| side | pick 0 (microphone with A at the top and B at the side) or 1 (B is the answer); g 1 (person talking into the side) |
+| cache | c 0 (choppy picture, red bar over the editing timeline) to 1 (blue bar, smooth) |
 
 New pictures go in `W` in `build/engine.html`: a function `(t, v)` that draws around 0,0 within about 860 x 700.
 

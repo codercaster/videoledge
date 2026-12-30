@@ -117,6 +117,24 @@
   {"vo": "Your game is drowning out your voice.", "h": "GAME TOO|LOUD?", "w": "duck", "a": {"d": 0}, "b": {"d": 0}, "badge": "CAN'T HEAR YOU"},
   {"vo": "O B S can turn it down every time you talk.", "h": "OBS CAN|FIX IT", "w": "duck", "a": {"d": 1}, "b": {"d": 1}, "badge": "BY ITSELF"},
   {"vo": "On Desktop Audio, add a Compressor. Set Sidechain to your mic.", "h": "DESKTOP|AUDIO", "w": "steps", "a": {"l": ["FILTERS", "COMPRESSOR", "SIDECHAIN: MIC"]}, "b": {}, "badge": null},
-  {"vo": "You talk, the game drops. You stop, it comes back.", "h": "GAME|DROPS", "w": "duck", "a": {"d": 1}, "b": {"d": 1}, "badge": "HANDS FREE"}]}
+  {"vo": "You talk, the game drops. You stop, it comes back.", "h": "GAME|DROPS", "w": "duck", "a": {"d": 1}, "b": {"d": 1}, "badge": "HANDS FREE"}]},
+
+{"n": 25, "id": "mic-one-ear", "kind": "teach", "format": "problem", "status": "ready", "title": "Mic only in one ear? Tick this box in OBS", "caption": "Viewers hear you in one ear only? Your mic is filling just the left side of a stereo input. In OBS, go to Edit, Advanced Audio Properties, find your mic and tick Mono (Downmix to Mono). Then talk and check your level again.", "tags": "#obsstudio #microphone #audiointerface #streamer #audiotips", "pal": 1, "sources": ["https://obsproject.com/kb/audio-mixer-guide", "https://obsproject.com/forum/threads/mic-audio-only-in-left-ear.79662/"], "posts": {}, "plan": "2027-01-03T08:30", "scenes": [
+  {"vo": "Your mic only plays in one ear.", "h": "ONLY|ONE EAR?", "w": "ears", "a": {"r": 0}, "b": {"r": 0}, "badge": "LEFT SIDE ONLY"},
+  {"vo": "It fills the left side. The right side stays empty.", "h": "RIGHT SIDE|EMPTY", "w": "ears", "a": {"r": 0}, "b": {"r": 0}, "badge": "NO SOUND HERE"},
+  {"vo": "In O B S, open Advanced Audio Properties, and tick Mono.", "h": "TICK|MONO", "w": "steps", "a": {"l": ["EDIT", "ADVANCED AUDIO", "TICK MONO"]}, "b": {}, "badge": null},
+  {"vo": "Now everyone hears you in both ears.", "h": "BOTH|EARS", "w": "ears", "a": {"r": 0}, "b": {"r": 1}, "badge": "MONO: ON"}]},
+
+{"n": 26, "id": "mic-side", "kind": "teach", "format": "choice", "status": "ready", "title": "Top or side? Where to talk into this mic", "caption": "Do you talk into the top of your mic? Mics like the Yeti pick you up from the side, not the top. Stand it upright, turn the front to your mouth and use the cardioid pattern. Some mics do work from the top, so check the manual of yours.", "tags": "#microphone #podcasttips #usbmic #streamsetup #audiotips", "pal": 3, "sources": ["https://www.logitech.com/content/dam/support/microphone/yeti-2/yeti-2-amr.pdf"], "posts": {}, "plan": "2027-01-03T12:30", "scenes": [
+  {"vo": "Which part of this mic do you talk into?", "h": "TOP OR|SIDE?", "w": "side", "a": {"pick": 0}, "b": {"pick": 0}, "badge": "GUESS FIRST"},
+  {"vo": "A, the top? Or B, the side? Pick one now.", "h": "A: TOP|B: SIDE", "w": "side", "a": {"pick": 0}, "b": {"pick": 0}, "badge": "PICK ONE"},
+  {"vo": "It's B. Mics like the Yeti listen from the side.", "h": "IT'S B|THE SIDE", "w": "side", "a": {"pick": 1}, "b": {"pick": 1}, "badge": "NOT THE TOP"},
+  {"vo": "So stand it up, and turn the front to your mouth.", "h": "STAND IT|UP", "w": "side", "a": {"g": 1}, "b": {"g": 1}, "badge": "FRONT TO MOUTH"}]},
+
+{"n": 27, "id": "resolve-smart-cache", "kind": "teach", "format": "problem", "status": "ready", "title": "DaVinci Resolve stutters? Turn on Smart cache", "caption": "Resolve stutters when you add effects? Go to Playback, Render Cache, and choose Smart. Resolve prepares the heavy clips while your computer is idle. When the bar at the top of the timeline is blue, the clip is ready to play smoothly. Keep the cache on a fast drive.", "tags": "#davinciresolve #videoediting #videoeditor #editingtips #contentcreator", "pal": 2, "sources": ["https://documents.blackmagicdesign.com/UserManuals/DaVinci-Resolve-20-Fusion-Visual-Effects.pdf"], "posts": {}, "plan": "2027-01-04T08:30", "scenes": [
+  {"vo": "Resolve stutters as soon as you add effects.", "h": "RESOLVE|STUTTERS?", "w": "cache", "a": {"c": 0}, "b": {"c": 0}, "badge": "CHOPPY PLAYBACK"},
+  {"vo": "Your computer has to work out every effect while it plays.", "h": "TOO MUCH|AT ONCE", "w": "cache", "a": {"c": 0}, "b": {"c": 0}, "badge": "LIVE EFFECTS"},
+  {"vo": "Go to Playback, Render Cache, and choose Smart.", "h": "TURN ON|SMART", "w": "steps", "a": {"l": ["PLAYBACK", "RENDER CACHE", "SMART"]}, "b": {}, "badge": null},
+  {"vo": "Wait for the bar to turn blue. Now it plays smoothly.", "h": "WAIT FOR|BLUE", "w": "cache", "a": {"c": 0}, "b": {"c": 1}, "badge": "READY TO PLAY"}]}
 
 ]
