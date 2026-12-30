@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/academy/broadcast/"><title>Camera Lab • Videoledge Academy</title><link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="labs.css"><script defer src="camera.js"></script></head><body>
+<header><div class="wrap bar"><a class="brand" href="/academy/"><i></i>video<b>ledge</b></a><span class="by">× CoderCaster</span><div class="spacer"></div><a href="labs.html">All labs</a><button id="shots">Shots</button></div></header>
+<main class="wrap"><div class="intro"><div><div class="label orange" id="step"></div><h1 id="title"></h1></div><div class="label green" id="score"></div></div>
+<div class="grid"><section class="desk">
+<div class="view"><canvas width="848" height="477" id="frame" aria-label="Simulated city with a moving observation wheel"></canvas><span id="scene"></span><span id="light"></span></div>
+<div class="strip"><button id="compare" aria-pressed="false">Compare</button><button id="play"></button><b id="ev"></b></div>
+<div id="knobs"></div></section>
+<section class="side"><div class="row"><span class="label orange">Shot brief</span><button id="restart">Reset</button></div><p id="brief"></p><ul id="tasks"></ul><div id="feedback" role="status"></div><div class="row"><button id="hint">Hint −15 XP</button><button class="primary" id="check">Capture shot</button></div><details><summary>How the camera works</summary><p>Each step changes brightness by one stop. A lower f-number admits more light and softens the background when the wheel is in focus. A shorter shutter time reduces motion blur. Raising ISO boosts brightness and adds simulated noise.</p><p>0 EV is the target for this scene. Focus, grain, brightness and blur are illustrative. Compare shows the starting setup beside your current settings.</p></details></section></div>
+<footer><span>Camera Lab · 25 fps · Simulated image</span><a href="labs.html">View progress →</a></footer></main>
+<dialog id="modal"><div class="row"><h2>Shot list</h2><button id="close" aria-label="Close">✕</button></div><div id="menu"></div></dialog></body></html>
