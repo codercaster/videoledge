@@ -67,7 +67,14 @@ export default async function handler(req,res){
  return send(result.ok===true?200:503,{ok:result.ok===true})
  }catch{return send(503)}
  }
- if(!ready)return action==='status'?send(200,{ready:false}):send(503)
+ const blocked=code=>{
+ if(action==='asset'&&assets.has(file)&&file.endsWith('.html')&&req.headers.accept?.includes('text/html')){
+ res.setHeader('Location','/academy/#access')
+ return res.status(303).end()
+ }
+ return send(code)
+ }
+ if(!ready)return action==='status'?send(200,{ready:false}):blocked(503)
  if(req.headers.host!==new URL(origin).host)return send(403)
  if(!read&&(req.headers.origin!==origin||req.headers['content-type']?.split(';')[0]!=='application/json'))return send(403)
  if(action==='logout'){setCookie(res,null);return send(200,{ok:true})}
@@ -90,9 +97,9 @@ export default async function handler(req,res){
  return send(200,{ok:true})
  }
  const s=session(req)
- if(!s)return action==='status'?send(200,{ready:true}):send(401)
+ if(!s)return action==='status'?send(200,{ready:true}):blocked(401)
  if(Date.now()-s.verified>300000){
- if(!await licensed(s.email,s.license)){setCookie(res,null);return send(401)}
+ if(!await licensed(s.email,s.license)){setCookie(res,null);return blocked(401)}
  s.verified=Date.now();setCookie(res,s)
  }
  if(action==='status')return send(200,{ready:true,counts:await progress(s.id)})
@@ -110,7 +117,7 @@ export default async function handler(req,res){
  const init='<base href="/academy/learn/'+file+'"><script>const storeVL={getItem:k=>window.localStorage.getItem('+JSON.stringify(prefix)+'+k),setItem:(k,v)=>window.localStorage.setItem('+JSON.stringify(prefix)+'+k,v)};window.vlCounts='+JSON.stringify(counts)+';</script>'
  data=data.toString().replaceAll('localStorage.','storeVL.').replace(/<html[^>]*>/i,m=>m+init).replaceAll('href="offer.html"','href="/academy/"').replaceAll('href="./"','href="/academy/learn/index.html"').replace('Progress is saved in this browser on this device. Clearing site data removes it.','Exercise counts sync online. Drafts stay on this device.')
  }
- if(file==='extras.js')data=data.toString().replace('href="./"','href="/academy/learn/index.html"')
+ if(file==='extras.js'||file==='shell.js')data=data.toString().replaceAll('href="./"','href="/academy/learn/index.html"')
  if(file==='progress.js')data=data.toString().replaceAll('localStorage.','storeVL.').replace('Math.max(0,Number(obj.best','Math.max(window.vlCounts[i],0,Number(obj.best').replace('this.write(\'earned-\'+i,value)',"this.write('earned-'+i,value);if(value>window.vlCounts[i])vlPush(i,value)")+sync
  res.setHeader('Content-Type',mime[ext]);return res.status(200).send(data)
  }catch{return send(503)}
