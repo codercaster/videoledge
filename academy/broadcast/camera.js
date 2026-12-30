@@ -53,7 +53,7 @@ function image(settings,time){
  const [a,t,g,f]=settings
  const blur=[10,7,4,2,1,0][a]
  const c=composite
- c.filter=!f&&blur?'blur('+blur+'px)':'none';c.drawImage(city,-20,-12,888,501)
+ c.filter=!f&&blur?'blur('+blur+'px)':'none';c.drawImage(city.canvas,-20,-12,888,501)
  c.filter=f&&blur?'blur('+blur+'px)':'none'
  c.lineWidth=15;c.strokeStyle='#141b32';c.beginPath();c.moveTo(149,429);c.lineTo(278,214);c.lineTo(406,429);c.stroke()
  moving.clearRect(0,0,396,396)
