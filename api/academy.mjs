@@ -1,7 +1,9 @@
-import {randomBytes,createCipheriv,createDecipheriv} from 'node:crypto'
+import {createHash,timingSafeEqual,randomBytes,createCipheriv,createDecipheriv} from 'node:crypto'
 const {ACADEMY_SUPABASE_URL:db,ACADEMY_SUPABASE_PUBLIC:pub,ACADEMY_GATEWAY_KEY:key,ACADEMY_PRODUCT_ID:product,ACADEMY_SESSION_KEY:secret,ACADEMY_ORIGIN:origin}=process.env
 const configured=!!(pub&&key&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(db)&&/^https:\/\/[a-z0-9.-]+$/.test(origin)&&/^[a-f0-9]{64}$/i.test(secret))
 const ready=configured&&!!product
+const creatorHash=process.env.ACADEMY_CREATOR_DIGEST
+const creatorEnabled=()=>configured&&process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='codex/academy-online-preview'&&/^[a-f0-9]{64}$/.test(creatorHash)&&Date.now()<Date.parse('2027-01-06T23:59:59Z')
 const cookie='__Host-vl_academy'
 const sizes=[8,5,5,4,5,5,5,5,5]
 const assets=new Set('attention.html board.html certificate.html fizz.html grade.html index.html projects.html prompt.html resources.html retention.html sound.html studio.html timeline.html board.js extras.js grade.js production.js progress.js prompt.js retention.js shell.js sol.js sound.js extras.css lab.css camera.webp coupe.webp exit.webp light.webp macro.webp orbit.webp shoe.webp sol.webp click.wav engine.wav room.wav'.split(' '))
@@ -20,6 +22,7 @@ function session(req){
  const d=createDecipheriv('aes-256-gcm',Buffer.from(secret,'hex'),b.subarray(0,12))
  d.setAuthTag(b.subarray(12,28))
  const s=JSON.parse(Buffer.concat([d.update(b.subarray(28)),d.final()]).toString())
+ if(s.creator&&(!creatorEnabled()||s.creator!==creatorHash))return
  if(s.exp>Date.now()&&s.product===product&&s.origin===origin)return s
  }catch{}
 }
@@ -57,7 +60,7 @@ export default async function handler(req,res){
  res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'")
  const send=(code,obj={ok:false})=>res.status(code).json(obj)
  const {action,file}=req.query
- if(!['health','status','asset','progress','logout','request','verify'].includes(action))return send(404)
+ if(!['creator','health','status','asset','progress','logout','request','verify'].includes(action))return send(404)
  const read=action==='health'||action==='status'||action==='asset'
  if(req.method!==(read?'GET':'POST'))return send(405)
  if(action==='health'){
@@ -74,8 +77,28 @@ export default async function handler(req,res){
  }
  return send(code)
  }
- if(!ready)return action==='status'?send(200,{ready:false}):blocked(503)
- if(req.headers.host!==new URL(origin).host)return send(403)
+ const demo=creatorEnabled()
+ const host=req.headers.host
+ const trustedHost=configured&&(host===new URL(origin).host||(demo&&host===process.env.VERCEL_URL&&!!host))
+ if(demo&&trustedHost){
+ if(action==='creator'){
+ if(req.headers.origin!=='https://'+host||req.headers['content-type']?.split(';')[0]!=='application/json')return send(403)
+ const {username,key:pass}=req.body||{}
+ if(username!=='claude'||typeof pass!=='string'||pass.length>128||!timingSafeEqual(createHash('sha256').update(pass).digest(),Buffer.from(creatorHash,'hex')))return send(401)
+ setCookie(res,{id:'creator-claude',creator:creatorHash,origin,product,exp:Date.now()+28800000})
+ return send(200,{ok:true})
+ }
+ const actor=session(req)
+ if(actor?.creator){
+ if(action==='logout'&&req.headers.origin==='https://'+host){setCookie(res,null);return send(200,{ok:true})}
+ if(action==='status')return send(200,{ready:true,creator:true,counts:Array(9).fill(0)})
+ if(action!=='asset'||file==='certificate.html')return send(403)
+ }
+ }
+ if(action==='creator')return send(404)
+ const creator=demo&&trustedHost&&session(req)?.creator
+ if(!ready&&!creator)return action==='status'?send(200,{ready:false}):blocked(503)
+ if(!trustedHost)return send(403)
  if(!read&&(req.headers.origin!==origin||req.headers['content-type']?.split(';')[0]!=='application/json'))return send(403)
  if(action==='logout'){setCookie(res,null);return send(200,{ok:true})}
  try{
@@ -98,7 +121,7 @@ export default async function handler(req,res){
  }
  const s=session(req)
  if(!s)return action==='status'?send(200,{ready:true}):blocked(401)
- if(Date.now()-s.verified>300000){
+ if(!creator&&Date.now()-s.verified>300000){
  if(!await licensed(s.email,s.license)){setCookie(res,null);return blocked(401)}
  s.verified=Date.now();setCookie(res,s)
  }
@@ -112,13 +135,18 @@ export default async function handler(req,res){
  const r=await gateway('asset',{file})
  let data=Buffer.from(await r.arrayBuffer())
  if(ext==='html'){
- const counts=await progress(s.id)
+ const counts=creator?Array(9).fill(0):await progress(s.id)
  const prefix='vl-'+s.id+'-'
  const init='<base href="/academy/learn/'+file+'"><script>const storeVL={getItem:k=>window.localStorage.getItem('+JSON.stringify(prefix)+'+k),setItem:(k,v)=>window.localStorage.setItem('+JSON.stringify(prefix)+'+k,v)};window.vlCounts='+JSON.stringify(counts)+';</script>'
  data=data.toString().replaceAll('localStorage.','storeVL.').replace(/<html[^>]*>/i,m=>m+init).replaceAll('href="offer.html"','href="/academy/"').replaceAll('href="./"','href="/academy/learn/index.html"').replace('Progress is saved in this browser on this device. Clearing site data removes it.','Exercise counts sync online. Drafts stay on this device.')
  }
  if(file==='extras.js'||file==='shell.js')data=data.toString().replaceAll('href="./"','href="/academy/learn/index.html"')
  if(file==='progress.js')data=data.toString().replaceAll('localStorage.','storeVL.').replace('Math.max(0,Number(obj.best','Math.max(window.vlCounts[i],0,Number(obj.best').replace('this.write(\'earned-\'+i,value)',"this.write('earned-'+i,value);if(value>window.vlCounts[i])vlPush(i,value)")+sync
+ if(creator&&(ext==='html'||ext==='js')){
+ data=data.toString().replaceAll('href="certificate.html"','href="/academy/creator.html"').replaceAll('>Certificate</a>','>Creator studio</a>').replaceAll('Exercise counts sync online. Drafts stay on this device.','Creator preview · Drafts stay on this device.')
+ if(file==='progress.js')data=data.split('async function vlPush')[0].replace('if(value>window.vlCounts[i])vlPush(i,value)','').replace('Math.min(max,+p[1]-1)','Math.min(this.size[this.files.indexOf(location.pathname.split("/").pop())]-1,+p[1]-1)')
+ if(file==='index.html')data=data.replace('return k<=limit?', 'return true?')
+ }
  res.setHeader('Content-Type',mime[ext]);return res.status(200).send(data)
  }catch{return send(503)}
 }
