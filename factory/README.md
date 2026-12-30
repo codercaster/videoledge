@@ -49,6 +49,12 @@ Every ready video has a `plan`: the Lisbon time it is meant for. The tracker pag
 - A promo video gets its `plan` by hand, on the first 17:00 with nothing scheduled, drafted or planned.
 - On the tracker, write the same time in `reels/<id>` as `plan`, in UTC, such as `2026-12-30T08:30:00Z`. Do this for every new or moved video.
 
+## Promos that wait for a page
+Some promo reels are not in library.json. They are on the tracker, in `reels`, with a `plan` and a `needs_url`: the page the video sends people to. Read that collection every day when you fill 17:00. A document whose `plan` is tomorrow comes before any other promo that is not already scheduled.
+1. Open `needs_url` with WebFetch. It must load and offer the free module the video promises. An error, a "not found" page or a page without the free module means it is not open.
+2. Open: take the video from the tracker (`reels/videoledge-reel-ID.mp4`), put it in `videos/promo/ID.mp4`, push, and schedule it at its `plan` on the three networks, with `title` and `cap` (Instagram, TikTok) or `ytd` (YouTube). Instagram and TikTok thumbnail offset: 1500.
+3. Not open: do not schedule it and do not put it in this repository. Use another promo at that hour, move the `plan` on the tracker to the first free 17:00 at least two days later (keep the order and two days between these videos), and say it in one line of the final message.
+
 ## YouTube
 Every YouTube post goes through Zernio, promos too. Buffer's free plan refuses a YouTube post less than 24 hours after its last one. Finished promo reels that are not in library.json live in `videos/promo/<id>.mp4`.
 
