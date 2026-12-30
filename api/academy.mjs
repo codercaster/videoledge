@@ -1,6 +1,7 @@
 import {randomBytes,createCipheriv,createDecipheriv} from 'node:crypto'
-const {ACADEMY_SUPABASE_URL:db,ACADEMY_SUPABASE_PUBLIC:pub,ACADEMY_SUPABASE_SECRET:key,ACADEMY_PRODUCT_ID:product,ACADEMY_SESSION_KEY:secret,ACADEMY_ORIGIN:origin}=process.env
-const ready=!!(pub&&key&&product&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(db)&&/^https:\/\/[a-z0-9.-]+$/.test(origin)&&/^[a-f0-9]{64}$/i.test(secret))
+const {ACADEMY_SUPABASE_URL:db,ACADEMY_SUPABASE_PUBLIC:pub,ACADEMY_GATEWAY_KEY:key,ACADEMY_PRODUCT_ID:product,ACADEMY_SESSION_KEY:secret,ACADEMY_ORIGIN:origin}=process.env
+const configured=!!(pub&&key&&/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(db)&&/^https:\/\/[a-z0-9.-]+$/.test(origin)&&/^[a-f0-9]{64}$/i.test(secret))
+const ready=configured&&!!product
 const cookie='__Host-vl_academy'
 const sizes=[8,5,5,4,5,5,5,5,5]
 const assets=new Set('attention.html board.html certificate.html fizz.html grade.html index.html projects.html prompt.html resources.html retention.html sound.html studio.html timeline.html board.js extras.js grade.js production.js progress.js prompt.js retention.js shell.js sol.js sound.js extras.css lab.css camera.webp coupe.webp exit.webp light.webp macro.webp orbit.webp shoe.webp sol.webp click.wav engine.wav room.wav'.split(' '))
@@ -28,8 +29,11 @@ async function request(url,opts){
  if(!r.ok)throw Error()
  return r
 }
+async function gateway(op,data={}){
+ return request(db+'/functions/v1/academy-access',{method:'POST',headers:{'x-academy-key':key,'Content-Type':'application/json'},body:JSON.stringify({op,data})})
+}
 async function post(path,data){
- const r=await request(db+path,{method:'POST',headers:{apikey:path.startsWith('/auth/')?pub:key,'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const r=path.startsWith('/auth/')?await request(db+path,{method:'POST',headers:{apikey:pub,'Content-Type':'application/json'},body:JSON.stringify(data)}):await gateway(path.split('/').pop(),data)
  return r.json()
 }
 async function licensed(email,license){
@@ -53,9 +57,16 @@ export default async function handler(req,res){
  res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'")
  const send=(code,obj={ok:false})=>res.status(code).json(obj)
  const {action,file}=req.query
- if(!['status','asset','progress','logout','request','verify'].includes(action))return send(404)
- const read=action==='status'||action==='asset'
+ if(!['health','status','asset','progress','logout','request','verify'].includes(action))return send(404)
+ const read=action==='health'||action==='status'||action==='asset'
  if(req.method!==(read?'GET':'POST'))return send(405)
+ if(action==='health'){
+ if(!configured||process.env.VERCEL_ENV!=='preview'||req.headers.host!==new URL(origin).host)return send(404)
+ try{
+ const result=await (await gateway('health')).json()
+ return send(result.ok===true?200:503,{ok:result.ok===true})
+ }catch{return send(503)}
+ }
  if(!ready)return action==='status'?send(200,{ready:false}):send(503)
  if(req.headers.host!==new URL(origin).host)return send(403)
  if(!read&&(req.headers.origin!==origin||req.headers['content-type']?.split(';')[0]!=='application/json'))return send(403)
@@ -91,7 +102,7 @@ export default async function handler(req,res){
  }
  if(!assets.has(file))return send(404)
  const ext=file.split('.').pop()
- const r=await request(db+'/storage/v1/object/authenticated/academy/'+file,{headers:{apikey:key}})
+ const r=await gateway('asset',{file})
  let data=Buffer.from(await r.arrayBuffer())
  if(ext==='html'){
  const counts=await progress(s.id)
