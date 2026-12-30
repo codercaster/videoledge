@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/academy/broadcast/"><title>Broadcast Troubleshooting Simulator • Videoledge × CoderCaster</title><link rel="stylesheet" href="desk.css"><script defer src="desk.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="/academy/"><i></i>video<b>ledge</b></a><span class="by">× &nbsp; <a href="https://codercaster.com/" target="_blank" rel="noopener">CoderCaster</a></span><div class="spacer"></div><button id="help">How to play</button><button id="map">Missions <span id="score"></span></button></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="label orange" id="episode"></div><h1 id="title"></h1><p id="brief"></p></div><div id="clock"><button id="timed">◷ &nbsp; Start timed run</button><span id="time" hidden></span><button id="restart">↺ &nbsp; Restart</button></div></div>
+<div class="grid">
+<section class="desk">
+<div class="bank"><div class="screen" id="live"></div><div class="rail"><div class="screen" id="ref"></div><div id="meter"></div></div></div>
+<div class="flow"><div class="row"><h2>Signal path</h2><span class="label" id="checked"></span></div><div id="nodes"></div><div id="instrument"></div></div>
+</section>
+<section class="side"><div class="row"><div class="label"><b>●</b> &nbsp; ENGINEERING</div><span class="label" id="points"></span></div><div id="controls"></div><div id="feedback" role="status"></div><div class="actions"><button id="hint">Show hint</button><button class="primary" id="apply">Apply fix →</button></div></section>
+</div>
+<footer><span>Broadcast Troubleshooting Simulator &nbsp; / &nbsp; Training simulation</span><a href="https://codercaster.com/tools/" target="_blank" rel="noopener">CoderCaster tools ↗</a></footer>
+</main>
+<dialog id="modal"><div class="row"><div class="label orange">Videoledge Academy</div><button id="close" aria-label="Close">✕</button></div><div id="inside"></div></dialog>
+</body></html>
