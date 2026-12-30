@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/academy/broadcast/"><title>Live Studio • Videoledge × CoderCaster</title>
+<link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="studio.css">
+<script defer src="studio.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="/academy/"><i></i>video<b>ledge</b></a><span class="by">× CoderCaster</span><div class="spacer"></div><a href="./">Fault lab</a><button id="guide">Guide</button><button id="menu">Rundown</button></div></header>
+<main class="wrap">
+<div class="row lead"><div><div class="label orange" id="step"></div><h1 id="headline"></h1></div><div class="label" id="xp"></div></div>
+<div class="layout">
+<section class="deck">
+<div class="screens"><div class="display" id="pgm"></div><div class="display" id="pvw"></div></div>
+<div class="mix"><div><div class="label">Preview bus</div><div id="bus"></div></div><button id="cut">CUT ⇄</button></div>
+<div class="modules">
+<section><div class="row"><h2>Patch bay</h2><span class="label">SDI</span></div>
+<div id="patch"><div id="sources"></div><svg id="cables" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"></svg><div id="inputs"></div></div>
+<p id="wire" role="status"></p></section>
+<section><div class="row"><h2>Host mic</h2><button id="main">Main L/R</button></div>
+<div class="row"><label for="gain">Fader</label><output id="db" for="gain"></output></div><input id="gain" type="range" min="-36" max="18" step="1">
+<div class="row"><span class="label">PGM peak</span><output id="peak"></output></div><div class="scale"><div id="meterBar"></div></div>
+<div class="row"><label for="delay">Audio delay</label><output id="ms" for="delay"></output></div><input type="range" min="0" max="160" step="20" id="delay"><div id="sync"></div></section>
+</div>
+<div class="row gfx"><h2>Graphics</h2><select id="caption" aria-label="Lower third"><option>Eva Lee · Host</option><option>Lisbon · Live</option><option>Orbit · Replay</option></select><button id="key">Key 1</button></div>
+</section>
+<aside><div class="row"><span class="label orange">Director’s cue</span><button id="reset">Reset cue</button></div>
+<p id="cue"></p><ul id="tasks"></ul><div id="feedback" role="status"></div>
+<div class="row"><button id="hint">Hint</button><button class="primary" id="check">Check output</button></div>
+<div id="log"><div class="label">Operator log</div><ol id="tape"></ol></div>
+</aside>
+</div>
+<footer><span>Live Studio &nbsp; / &nbsp; Simulated signals &amp; meters · No audio playback</span><a href="https://codercaster.com/tools/" target="_blank" rel="noopener">CoderCaster tools ↗</a></footer>
+</main><dialog id="modal"><div class="row"><span class="label orange">Live Studio</span><button id="close" aria-label="Close">✕</button></div><div id="inside"></div></dialog></body></html>
