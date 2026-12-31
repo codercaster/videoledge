@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/academy/broadcast/"><title>Audio Lab • Videoledge Academy</title>
+<link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="labs.css"><link rel="stylesheet" href="audio.css"><script defer src="take.js"></script><script defer src="signal.js"></script><script defer src="audio.js"></script></head><body>
+<header><div class="wrap bar"><a class="brand" href="/academy/"><i></i>video<b>ledge</b></a><span class="by">× CoderCaster</span><div class="spacer"></div><a href="labs.html">All labs</a><button id="shots">Sessions</button></div></header>
+<main class="wrap"><div class="intro"><div><div class="label orange" id="step"></div><h1 id="title"></h1></div><div class="label" id="points"></div></div>
+<div class="grid"><section class="desk">
+<div class="console"><div class="row"><span id="source" class="label">Studio Foley · Mono</span><span id="timecode">00.0 s</span></div>
+<div id="wave"><canvas width="1100" height="220" id="scope" aria-label="Waveform of the monitored mix"></canvas><i id="cursor"></i></div>
+<div class="meters"><div>Peak <strong id="peak"></strong></div><div>Max reduction <strong id="gr"></strong></div><div>Clip <strong id="clip"></strong></div></div>
+<div class="transport"><button class="primary" id="play" disabled>▶ Play loop</button><button id="ab" aria-pressed="false">A · Before</button><button id="current" aria-pressed="true">B · Mix</button></div>
+<label class="monitor">Monitor <input type="range" min="0" max="60" value="18" id="vol"><output id="volume">18%</output></label>
+<p id="status" role="status">Start with low device volume. Playback loops until paused.</p></div>
+<div id="knobs"></div>
+<div id="load" hidden><label>Open a local audio file <input id="file" type="file" accept="audio/*"></label><p>First 10 seconds · 15 MB max · Mono · Peak normalised to −6 dBFS · Stays on this device.</p></div>
+</section>
+<section class="side"><div class="row"><span class="label orange">Mix brief</span><button id="restart">Reset</button></div><p id="brief"></p><ul id="tasks"></ul><div id="feedback" role="status"></div><div class="row"><button id="hint">Hint −15 XP</button><button class="primary" id="check">Check mix</button></div>
+<details><summary>Read the signal chain</summary><p>Input trim → hard clip → two bell EQ bands → compressor → output gain → hard clip. The orange waveform shows your starting mix, green shows your changes. Both play from the same position.</p><p>Peak is the highest sample in the loop. Clip flags overload before EQ or after output gain. Reduction shows the maximum gain removed by the compressor. This model uses instant attack and a 120 ms release.</p><p>The monitor slider only changes playback volume. The targets are practice settings for this clip.</p></details></section></div>
+<footer><span>Audio Lab · 24 kHz · Original synthetic studio effects</span><a href="labs.html">View progress →</a></footer></main>
+<dialog id="modal"><div class="row"><h2>Sessions</h2><button id="close" aria-label="Close">✕</button></div><div id="menu"></div></dialog></body></html>

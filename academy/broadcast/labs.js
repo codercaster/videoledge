@@ -1,6 +1,7 @@
 const labs=[
  ['Camera Lab','camera.html','vl-camera-1',6,'Shape the light, freeze motion and pull focus at the waterfront.','<circle cx="140" cy="75" r="60"/><circle cx="140" cy="75" r="24"/>'+Array.from({length:6},(_,k)=>'<path transform="rotate('+60*k+' 140 75)" d="M140 51L194 51"/>').join('')],
  ['Lighting Lab','lighting.html','vl-lighting-1',6,'Shape a portrait with three lamps, then explore the free studio.','<path d="M92 48L140 92 188 48M140 92V18" stroke-dasharray="4 6"/><circle cx="140" cy="92" r="22"/><circle cx="92" cy="48" r="13"/><circle cx="188" cy="48" r="13"/><circle cx="140" cy="18" r="9"/>'],
+ ['Audio Lab','audio.html','vl-audio-1',6,'Listen for distortion, cut hum and tame peaks in a working audio mixer.',Array.from({length:31},(_,i)=>{const h=5+Math.abs(Math.sin(i*.72)*Math.cos(i*.19))*56;return '<path d="M'+(35+i*7)+' '+(75-h)+'v'+2*h+'"/>'}).join('')],
  ['Live Studio','studio.html','vl-studio-1',6,'Patch three feeds, cut between shots and mix a live programme.','<rect x="59" y="24" width="162" height="102" rx="10"/><path d="M94 41V109M140 41V109M186 41V109M80 66H108M126 94H154M172 52H200"/>'],
  ['Fault Lab','./','vl-broadcast-v1',8,'Trace signal faults and restore output under time pressure.','<path d="M30 78H76L100 26 128 126 152 51 174 96 190 78H250"/><circle cx="140" cy="75" r="66" stroke-dasharray="2 6"/>']
 ]
