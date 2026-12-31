@@ -6,6 +6,7 @@ const labs=[
  ['Streaming Lab','stream.html','vl-stream-1',6,'Tune the encoder, handle bandwidth dips and switch to a backup link.','<circle cx="140" cy="75" r="10"/><path d="M114 49a37 37 0 0 0 0 52M166 49a37 37 0 0 1 0 52M96 31a62 62 0 0 0 0 88M184 31a62 62 0 0 1 0 88M78 13a88 88 0 0 0 0 124M202 13a88 88 0 0 1 0 124"/>'],
  ['Broadcast IP Lab','ip.html','vl-ip-1',8,'Route ST 2110 media, align clocks and rebuild a packet sequence across two paths.','<path d="M56 75L140 32 224 75 140 118Z" stroke-dasharray="6 5"/><g fill="#13243a"><circle cx="56" cy="75" r="16"/><circle cx="224" cy="75" r="16"/><rect x="114" y="16" width="52" height="32" rx="6"/><rect x="114" y="102" width="52" height="32" rx="6"/></g>'],
  ['Fault Lab','./','vl-broadcast-v1',8,'Trace signal faults and restore output under time pressure.','<path d="M30 78H76L100 26 128 126 152 51 174 96 190 78H250"/><circle cx="140" cy="75" r="66" stroke-dasharray="2 6"/>']
+ ,['Crisis Mode','crisis.html','vl-crisis-1',4,'Fix three simultaneous faults and take a show live in 60 seconds.','<circle cx="140" cy="82" r="52"/><path d="M125 14h30M140 14v16M140 47v35l26 14M180 42l10-10M62 64h21M53 82h26M62 100h21"/>']
 ]
 function refresh(){
  let points=0,solved=0,next=''
