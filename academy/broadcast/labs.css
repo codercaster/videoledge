@@ -4,3 +4,4 @@
 .card:nth-child(4){--tone:#ee9dce}@media(min-width:1040px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:821px) and (max-width:1039px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card:nth-child(5){--tone:#d9e674}@media(min-width:1200px){.cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.card{padding:15px}.card h2{font-size:22px}}@media(min-width:950px) and (max-width:1199px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card:nth-child(6){--tone:#87cdff}@media(min-width:950px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card svg{height:104px}.card h2{font-size:22px}.card p{font-size:15px}.hub{padding-top:4vh}}
+.card:nth-child(7){--tone:#f7b296}@media(min-width:950px){.card:nth-child(6){grid-column:span 2}}

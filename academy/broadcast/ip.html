@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/academy/broadcast/"><title>Broadcast IP Lab • Videoledge Academy</title>
+<link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="labs.css"><link rel="stylesheet" href="ip.css"><script defer src="ip.js"></script></head><body>
+<header><div class="wrap bar"><a class="brand" href="/academy/"><i></i>video<b>ledge</b></a><span class="by">× CoderCaster</span><div class="spacer"></div><a href="labs.html">All labs</a><button id="shots">Scenarios</button></div></header>
+<main class="wrap"><div class="intro"><div><div class="label orange" id="step"></div><h1 id="title"></h1></div><div class="label" id="points"></div></div>
+<div class="grid"><section class="desk">
+<div class="fabric">
+<div class="row"><span class="label">Studio 01 · Video paths</span><strong id="state"></strong></div>
+<div class="topology">
+<div class="device"><small>TX</small><strong id="tx"></strong><small>2110-20</small></div>
+<div class="paths"><div id="red"></div><div id="blue"></div></div>
+<div class="device"><small>RX</small><strong>PGM</strong><small id="rx"></small></div></div>
+<div class="lights" id="lights"></div>
+<div class="row trace"><span class="label">RTP sequence</span><span id="lost"></span></div>
+<div id="packets"></div>
+<p id="reading" role="status"></p></div>
+<div class="panel"><div class="row"><h2>Receiver controls</h2><button id="restart">Reset</button></div>
+<div id="controls"></div></div>
+</section>
+<section class="side"><div class="row"><span class="label orange" id="topic"></span><button id="guide">Field guide</button></div>
+<p id="brief"></p><ul id="tasks"></ul><div id="feedback" role="status"></div>
+<div class="row"><button id="hint">Hint −15 XP</button><button class="primary" id="check">Verify output</button></div>
+<details open><summary>Engineer’s notes</summary><p id="notes"></p></details>
+</section></div>
+<footer><span>Broadcast IP Lab · Offline network simulation</span><a href="labs.html">View progress →</a></footer></main>
+<dialog id="modal"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Close">✕</button></div><div id="menu"></div></dialog></body></html>

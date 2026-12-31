@@ -4,6 +4,7 @@ const labs=[
  ['Audio Lab','audio.html','vl-audio-1',6,'Listen for distortion, cut hum and tame peaks in a working audio mixer.',Array.from({length:31},(_,i)=>{const h=5+Math.abs(Math.sin(i*.72)*Math.cos(i*.19))*56;return '<path d="M'+(35+i*7)+' '+(75-h)+'v'+2*h+'"/>'}).join('')],
  ['Live Studio','studio.html','vl-studio-1',6,'Patch three feeds, cut between shots and mix a live programme.','<rect x="59" y="24" width="162" height="102" rx="10"/><path d="M94 41V109M140 41V109M186 41V109M80 66H108M126 94H154M172 52H200"/>'],
  ['Streaming Lab','stream.html','vl-stream-1',6,'Tune the encoder, handle bandwidth dips and switch to a backup link.','<circle cx="140" cy="75" r="10"/><path d="M114 49a37 37 0 0 0 0 52M166 49a37 37 0 0 1 0 52M96 31a62 62 0 0 0 0 88M184 31a62 62 0 0 1 0 88M78 13a88 88 0 0 0 0 124M202 13a88 88 0 0 1 0 124"/>'],
+ ['Broadcast IP Lab','ip.html','vl-ip-1',8,'Route ST 2110 media, align clocks and rebuild a packet sequence across two paths.','<path d="M56 75L140 32 224 75 140 118Z" stroke-dasharray="6 5"/><g fill="#13243a"><circle cx="56" cy="75" r="16"/><circle cx="224" cy="75" r="16"/><rect x="114" y="16" width="52" height="32" rx="6"/><rect x="114" y="102" width="52" height="32" rx="6"/></g>'],
  ['Fault Lab','./','vl-broadcast-v1',8,'Trace signal faults and restore output under time pressure.','<path d="M30 78H76L100 26 128 126 152 51 174 96 190 78H250"/><circle cx="140" cy="75" r="66" stroke-dasharray="2 6"/>']
 ]
 function refresh(){
