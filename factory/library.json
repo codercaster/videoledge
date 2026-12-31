@@ -135,6 +135,12 @@
   {"vo": "Resolve stutters as soon as you add effects.", "h": "RESOLVE|STUTTERS?", "w": "cache", "a": {"c": 0}, "b": {"c": 0}, "badge": "CHOPPY PLAYBACK"},
   {"vo": "Your computer has to work out every effect while it plays.", "h": "TOO MUCH|AT ONCE", "w": "cache", "a": {"c": 0}, "b": {"c": 0}, "badge": "LIVE EFFECTS"},
   {"vo": "Go to Playback, Render Cache, and choose Smart.", "h": "TURN ON|SMART", "w": "steps", "a": {"l": ["PLAYBACK", "RENDER CACHE", "SMART"]}, "b": {}, "badge": null},
-  {"vo": "Wait for the bar to turn blue. Now it plays smoothly.", "h": "WAIT FOR|BLUE", "w": "cache", "a": {"c": 0}, "b": {"c": 1}, "badge": "READY TO PLAY"}]}
+  {"vo": "Wait for the bar to turn blue. Now it plays smoothly.", "h": "WAIT FOR|BLUE", "w": "cache", "a": {"c": 0}, "b": {"c": 1}, "badge": "READY TO PLAY"}]},
+
+{"n": 28, "id": "screen-blue-face", "kind": "teach", "format": "problem", "status": "ready", "test": "send", "variation_of": "streaming-lighting", "title": "Blue face at your desk? Your screen is doing it", "caption": "Face goes blue at your desk? It is the light from your screen. On Windows 11, open Settings, System, Display and turn on Night light. On a Mac, open System Settings, Displays, Night Shift. The screen goes warmer, and so does the light on your face. Turn it off when you edit photos or video, because it changes the colors you see.", "tags": "#streamsetup #webcam #lighting #streamer #contentcreator", "pal": 0, "sources": ["https://support.microsoft.com/en-us/windows/hardware/display-graphics/change-display-brightness-and-color-in-windows", "https://support.apple.com/en-us/102191"], "posts": {}, "cta": {"vo": "Send this to a friend who streams at night.", "l1": "SEND IT TO", "l2": "A STREAMER", "btn": "SHARE"}, "plan": "2027-01-04T12:30", "scenes": [
+  {"vo": "Your face turns blue, and nobody touched the lights.", "h": "WHY IS MY|FACE BLUE?", "w": "person", "a": {"tint": 0.35, "light": 0.8}, "b": {"tint": 1, "light": 0.8}, "badge": "SAME LAMP"},
+  {"vo": "Look in front of you. Your screen is a lamp too.", "h": "IT IS YOUR|SCREEN", "w": "glow", "a": {"w": 0}, "b": {"w": 0}, "badge": "BLUE LIGHT"},
+  {"vo": "On Windows, go to System, Display, and turn on Night light.", "h": "WARM IT|UP", "w": "steps", "a": {"l": ["SYSTEM", "DISPLAY", "NIGHT LIGHT"]}, "b": {}, "badge": null},
+  {"vo": "The screen goes warm, and the blue fades from your face.", "h": "THE BLUE|FADES", "w": "glow", "a": {"w": 0}, "b": {"w": 1}, "badge": "MAC: NIGHT SHIFT"}]}
 
 ]

@@ -39,6 +39,7 @@ Four per video. The first is the hook, the last is the payoff. An end card is ad
 | ears | r 0 (headphones from behind, right side silent) to 1 (both sides) |
 | side | pick 0 (microphone with A at the top and B at the side) or 1 (B is the answer); g 1 (person talking into the side) |
 | cache | c 0 (choppy picture, red bar over the editing timeline) to 1 (blue bar, smooth) |
+| glow | w 0 (blue screen light on a face at a desk) to 1 (warm screen, normal face) |
 
 New pictures go in `W` in `build/engine.html`: a function `(t, v)` that draws around 0,0 within about 860 x 700.
 
