@@ -83,6 +83,9 @@ The source of episodes 2 to 6 is in `series/season1` (eps.py is the script, voic
 ## Openings
 For new videos only; finished ones stay as they are. Say the problem in 5 to 9 words, name one concrete thing, show what goes wrong, and put the key word in the first four words. Speak to "you". No greetings, no "in this video", no "it's not X, it's Y". Words a 13-year-old understands.
 
+## Who we talk to
+Working technicians, mostly around 40 to 45: broadcast, live events, AV. Not children and not beginners. No mascots and no cute characters. Dry humour about the job, and things they enjoy or live with: food, wine, football, travel, going home late. Every joke must be true to someone who has done the job, and still teach one real fix. Never laugh at a real person, club or brand.
+
 ## Writing order for a new video
 For new videos only, on top of Openings.
 1. Start from a question about something the viewer already owns: their webcam, their mic, their room. Not from a product or a guide.
