@@ -8,17 +8,19 @@ const labs=[
  ['Fault Lab','./','vl-broadcast-v1',8,'Trace signal faults and restore output under time pressure.','<path d="M30 78H76L100 26 128 126 152 51 174 96 190 78H250"/><circle cx="140" cy="75" r="66" stroke-dasharray="2 6"/>']
  ,['Crisis Mode','crisis.html','vl-crisis-1',4,'Fix three simultaneous faults and take a show live in 60 seconds.','<circle cx="140" cy="82" r="52"/><path d="M125 14h30M140 14v16M140 47v35l26 14M180 42l10-10M62 64h21M53 82h26M62 100h21"/>']
 ]
+function labScores(key,n){
+ let data
+ try{data=JSON.parse(localStorage.getItem(key))}catch{}
+ return Array.from({length:n},(_,i)=>{const x=data?.[i];return Number.isInteger(x)&&x>0&&x<=100?x:0})
+}
 function refresh(){
  let points=0,solved=0,next=''
  document.getElementById('cards').innerHTML=labs.map(([name,url,key,n,description,art],j)=>{
- let stats={}
- try{stats=JSON.parse(localStorage.getItem(key))||{}}catch{}
- let count=0,xp=0
- for(let k=0;k<n;k++){let x=stats[k];if(Number.isInteger(x)&&x>0&&x<=100){xp+=x;count++}}
+ const scores=labScores(key,n), count=scores.filter(Boolean).length, xp=scores.reduce((a,b)=>a+b,0)
  points+=xp;solved+=count;if(!next&&count<n)next=url
  return '<a class="card" href="'+url+'"><svg viewBox="0 0 280 150" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">'+art+'</svg><div class="label">0'+(j+1)+' / '+count+' of '+n+' complete</div><h2>'+name+' ↗</h2><p>'+description+'</p><progress value="'+count+'" max="'+n+'"></progress><strong>'+xp+' / '+n*100+' XP</strong></a>'
  }).join('')
  document.getElementById('total').textContent=solved+' / '+labs.reduce((n,x)=>n+x[3],0)+' exercises · '+points+' XP'
  const resume=document.getElementById('resume');resume.href=next||'camera.html';resume.textContent=!next?'Replay →':solved?'Continue →':'Start training →'
 }
-window.addEventListener('pageshow',refresh);window.addEventListener('storage',refresh)
+if(document.getElementById('cards')){window.addEventListener('pageshow',refresh);window.addEventListener('storage',refresh)}

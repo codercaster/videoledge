@@ -1,3 +1,10 @@
+const careerStep=Number(new URLSearchParams(location.search).get('career'))
+const fromCareer=Number.isInteger(careerStep)&&careerStep>=1&&careerStep<=4
+if(fromCareer){
+ const link=document.querySelector('header a[href="labs.html"]')
+ link.href='career.html'
+ link.textContent='Career'
+}
 'use strict'
 const shows=[
  ['Breaking news','Get CAM 2, the host and a protected video feed ready for the opening line.',[
@@ -34,6 +41,11 @@ function lobby(){
  const best=scores()
  $('shows').innerHTML=shows.map(([name,brief],i)=>`<article><div class="row label"><span>Drill 0${i+1}</span><b>Best ${best[i]} XP</b></div><h2>${name}</h2><p>${brief}</p><div class="row"><button data-i="${i}">Rehearse</button><button class="primary" data-i="${i}">Start 60s →</button></div></article>`).join('')
  view('lobby')
+ if(fromCareer){
+  const card=$('shows').children[careerStep-1]
+  card.querySelector('span').textContent+=' · Your assignment'
+  $('shows').prepend(card)
+ }
 }
 $('shows').onclick=e=>{
  const b=e.target.closest('button')

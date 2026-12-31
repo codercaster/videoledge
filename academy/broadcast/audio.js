@@ -166,12 +166,19 @@ $('file').onchange=async()=>{
  reset();cursor()
  }catch{if(request===job)note('Choose a playable clip with audible sound, at least 0.25 seconds long.')}
 }
+const careerStep=Number(new URLSearchParams(location.search).get('career'))
+const fromCareer=Number.isInteger(careerStep)&&careerStep>=1&&careerStep<=6
+if(fromCareer){
+ const link=document.querySelector('header a[href="labs.html"]')
+ link.href='career.html'
+ link.textContent='Career'
+}
 async function boot(){
  const locked=document.querySelectorAll('button,input')
  locked.forEach(el=>el.disabled=true)
  try{
  original=await decode(Uint8Array.from(atob(take64),c=>c.charCodeAt(0)).buffer)
- locked.forEach(el=>el.disabled=false);start(Math.max(0,first()))
+ locked.forEach(el=>el.disabled=false);start(fromCareer?careerStep-1:Math.max(0,first()))
  }catch{$('status').textContent='Could not load studio audio. Try a browser with Web Audio and MP3 support.'}
 }
 boot()

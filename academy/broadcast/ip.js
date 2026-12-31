@@ -116,4 +116,11 @@ $('guide').onclick=()=>{
 }
 $('close').onclick=()=>$('modal').close()
 $('menu').onclick=e=>{const b=e.target.closest('button');if(b)start(+b.dataset.id)}
-start(Math.max(0,first()))
+const careerStep=Number(new URLSearchParams(location.search).get('career'))
+const fromCareer=Number.isInteger(careerStep)&&careerStep>=1&&careerStep<=8
+if(fromCareer){
+ const link=document.querySelector('header a[href="labs.html"]')
+ link.href='career.html'
+ link.textContent='Career'
+}
+start(fromCareer?careerStep-1:Math.max(0,first()))

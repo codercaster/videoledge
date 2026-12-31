@@ -177,4 +177,11 @@ $('guide').onclick=()=>dialog('<h2>Run a live show</h2><p>Red PGM is what viewer
 function report(){dialog('<h2>Shift report</h2><p>'+total()+' / 600 XP · Best results on this device</p>'+lessons.map((l,j)=>'<button data-go="'+j+'"><span>'+(best(j)?best(j)+' XP':'Open')+'</span>'+l[0]+'</button>').join('')+'<p>'+(firstOpen()<0?'Full shift complete. Replay any cue to improve your score.':'Select a cue to practise it independently.')+'</p><button class="primary" data-go="6">Open sandbox →</button><a class="tool" href="./">Try the eight fault missions ↗</a>')}
 $('menu').onclick=report
 $('inside').onclick=e=>{const target=e.target.closest('[data-go]');if(target)start(+target.dataset.go)}
-start(Math.max(0,firstOpen()))
+const careerStep=Number(new URLSearchParams(location.search).get('career'))
+const fromCareer=Number.isInteger(careerStep)&&careerStep>=1&&careerStep<=6
+if(fromCareer){
+ const link=document.querySelector('header a[href="labs.html"]')
+ link.href='career.html'
+ link.textContent='Career'
+}
+start(fromCareer?careerStep-1:Math.max(0,firstOpen()))

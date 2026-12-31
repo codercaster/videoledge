@@ -1,0 +1,25 @@
+.careerLink,.assignment{display:flex;align-items:center;gap:14px}
+.careerLink{padding:18px 22px;background:linear-gradient(115deg,#38261e,#191b21);border:1px solid #6f4831;border-radius:15px;margin-bottom:18px;flex-wrap:wrap}
+.careerLink strong{font-size:21px}
+.careerLink span{color:#ccd2dc}
+.careerLink b{margin-left:auto}
+.career{max-width:1080px;padding-top:5vh}
+.career>p{max-width:680px}
+.career .layout{display:grid;grid-template-columns: minmax(295px,2fr) 3fr;gap:32px;margin:30px 0;align-items:start}
+.career aside{position:sticky;top:16px}
+.pass,.job,.career .stage{padding:20px;border-radius:16px;border:1px solid var(--border);background:var(--panel);margin:12px 0}
+.pass{margin-top:0;background:radial-gradient(ellipse at 70% 5%,#59342255,transparent 65%),repeating-linear-gradient(120deg,#ffffff06 0 1px,transparent 1px 9px),#151c25}
+.pass svg{display:block;width:60%;margin:12px auto}
+.pass h2{font-size:clamp(24px,3vw,34px);line-height:1.1}
+.pass .row,.job p{font-size:15px}
+.job h2{margin:8px 0}
+.job a{display:block;text-align:center;border-radius:9px;margin-top:18px;font-weight:bold}
+.job a:hover{color:black;background:#ffbc7a}
+.career .current{border-color:var(--o)}
+.current .label{color:var(--o)}
+.stage strong{display:block;font-size:21px}
+.stage p{margin:8px 0 14px}
+.assignment{justify-content:space-between;border-top:1px solid var(--border);padding:11px 0;font-size:16px}
+.assignment small{display:block;color:var(--soft)}
+.assignment b{white-space:nowrap;font:600 13px monospace}
+@media(max-width:760px){.career .layout{display:block;margin:18px 0}.career aside{position:static}.pass svg{width:125px;margin:0}.careerLink{gap:6px}.careerLink span{order:3;width:100%;font-size:14px}.career .stage,.pass,.job{padding:15px}.career{padding-top:22px}}

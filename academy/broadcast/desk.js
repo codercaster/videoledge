@@ -164,4 +164,11 @@ $('inside').onclick=e=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Videoledge × CoderCaster | Broadcast Lab\nBest incident scores\n'+total()+' / 800 XP\n'+$('inside').querySelector('.report').innerText],{type:'text/plain'}));a.download='Videoledge-Shift-Report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
  }
 }
-start(Math.max(0,cases.findIndex((_,j)=>!best(j))))
+const careerStep=Number(new URLSearchParams(location.search).get('career'))
+const fromCareer=Number.isInteger(careerStep)&&careerStep>=1&&careerStep<=8
+if(fromCareer){
+ const link=document.querySelector('header a[href="labs.html"]')
+ link.href='career.html'
+ link.textContent='Career'
+}
+start(fromCareer?careerStep-1:Math.max(0,cases.findIndex((_,j)=>!best(j))))
