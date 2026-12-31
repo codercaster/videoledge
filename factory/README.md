@@ -91,6 +91,12 @@ What the good references share: something real on screen in the first second (a 
 ## Approved style: kinetic type (31 December, "Top!!")
 "Ten seconds to midnight", source in `factory/series/kinetic`. First video Goncalo loved in this line, so it is the reference for special videos: one true moment from a technician's working life, words that enter with the voice, the key word huge, a camera that never cuts, one line joining the scenes, real things moving (timecode, meters driven by the sound), and one exact person to send it to. Do not reuse its New Year idea. New ones in this style go to him before they are scheduled.
 
+## Holding to the end and being sent (new videos only)
+Check every new script against these before drawing it. Videos already made stay as they are.
+- Hold: say early that something is still to come; each scene leaves a small question that the next one answers; something changes on screen with every sentence; with numbered steps, the count is on screen from the first second; put the damage and the fix side by side.
+- Send: use at least one. It says something true about who the viewer is ("that is me"); it names the exact person to send it to; it uses words only the crew knows; it is tied to a real date or event of the week.
+- Never: a mistake on purpose, invented numbers or proof, anger at a person or brand.
+
 ## Writing order for a new video
 For new videos only, on top of Openings.
 1. Start from a question about something the viewer already owns: their webcam, their mic, their room. Not from a product or a guide.
