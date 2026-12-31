@@ -92,6 +92,8 @@ For new videos only, on top of Openings.
 5. Every spoken line must change something in the picture. If nothing moves, the line goes.
 6. Muted check: look at the contact sheet and follow the story from pictures and headlines alone. If the problem and the fix are not clear, go back to step 3.
 
+Three kinds of first line that fit us, when they are true: the mistake ("Stop buying lights. Move the one you have."), the myth ("Your ring light is the problem."), the warning ("Don't go live until you hear two words."). Never a percentage without a source, and never "I lost", "I regret" or any story that did not happen.
+
 ## What keeps people watching
 Measured on 31 Dec 2026, 12 videos on Instagram and TikTok, average time watched divided by length. Few views each, so a direction, not proof.
 - Best: one thing visibly going wrong on a person or a sound (blue face, grainy webcam, wall shadow, clipped mic): about 30% on TikTok and 45 to 60% on Instagram.
