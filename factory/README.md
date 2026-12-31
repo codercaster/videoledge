@@ -83,6 +83,15 @@ The source of episodes 2 to 6 is in `series/season1` (eps.py is the script, voic
 ## Openings
 For new videos only; finished ones stay as they are. Say the problem in 5 to 9 words, name one concrete thing, show what goes wrong, and put the key word in the first four words. Speak to "you". No greetings, no "in this video", no "it's not X, it's Y". Words a 13-year-old understands.
 
+## What keeps people watching
+Measured on 31 Dec 2026, 12 videos on Instagram and TikTok, average time watched divided by length. Few views each, so a direction, not proof.
+- Best: one thing visibly going wrong on a person or a sound (blue face, grainy webcam, wall shadow, clipped mic): about 30% on TikTok and 45 to 60% on Instagram.
+- Weak: a menu, a stats panel or a product as the first picture (OBS stats, ATEM as webcam): about 16% on TikTok. Open on the damage the viewer sees, and show the menu after it.
+- Shares and comments: zero on all of them.
+
+## Test: a reason to send it
+In each daily run, one of the new teaching videos ends with a line to send it to someone, instead of the usual end card. Use `cta`, for example `{"vo": "Send this to a friend who streams.", "l1": "SEND IT TO", "l2": "A STREAMER", "btn": "SHARE"}`. Name the exact person that problem belongs to. Write `"test": "send"` in its entry. Finished videos stay as they are. After five of them have more than 48 hours, compare shares, comments and time watched with the others, and write the result here.
+
 ## Formats
 Reels only. Every new video has a `format` in library.json; a video without one is `problem`.
 | format | what it is |
