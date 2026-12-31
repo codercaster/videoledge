@@ -1,0 +1,32 @@
+[hidden]{display:none!important}
+main.wrap{max-width:970px;padding-top:5vh}
+h1{margin-bottom:20px}
+h2{font-size:clamp(22px,3vw,32px);line-height:1.15;margin:8px 0}
+#message:not(:empty){border-left:3px solid var(--o);padding:10px 15px;margin-bottom:16px;background:#201812;color:white}
+.panel,fieldset,#medals a{border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:22px;margin:18px 0}
+.introCard{display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px;background:linear-gradient(120deg,#151b24,#302016);margin-bottom:32px}
+#medals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 32px}
+#medals a{margin:0;text-align:center;padding:18px 6px}
+#medals a:hover{border-color:var(--o)}
+#medals svg{width:85px;display:block;margin:0 auto 15px;color:#8591a3}
+#medals .earned svg,#medals .earned small{color:var(--o)}
+#medals small{display:block;color:var(--soft);margin-top:5px}
+fieldset{min-width:0;margin:30px 0 0;padding-top:10px}
+legend{font-size:18px;font-weight:bold;padding:0 6px}
+label{display:flex;align-items:center;gap:10px;padding:11px 6px;cursor:pointer}
+label:has(:checked){color:var(--o);background:#29211c;border-radius:8px}
+input[type=radio]{width:19px;height:19px;flex-shrink:0}
+input:not([type=radio]){padding:12px;border-radius:8px;background:#0a1018;border:1px solid var(--border);font:inherit;margin:4px 0 12px}
+#grade{margin-top:16px}
+#certificate{margin:18px auto;max-width:750px;background:radial-gradient(ellipse at 90% 0%,#523422,#141b24 55%);padding:clamp(18px,4vw,48px);border:1px solid #aa7348}
+#certificate .row{margin-bottom:30px}
+#verified{color:var(--green)}
+#certificate h2{font-size:clamp(36px,6vw,66px);letter-spacing:-.06em}
+#recipient{font-size:28px;overflow-wrap:anywhere;border-bottom:1px solid #777;padding-bottom:15px}
+#result{font-size:24px}
+#qr{width:clamp(115px,20vw,180px);height:auto}
+#serial{font:12px monospace;overflow-wrap:anywhere}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;margin:20px 0}
+.tools a,#own{color:var(--o)}
+@media(max-width:720px){#medals{grid-template-columns:1fr 1fr}.introCard{grid-template-columns:1fr}.row{flex-wrap:wrap}fieldset{padding:10px}#certificate .row{margin-bottom:14px}}
+@media print{header,main>:not(#record),#record>:not(#certificate),footer{display:none!important}body,#certificate,#certificate *{background:white!important;color:black!important}#certificate{break-inside:avoid}#qr{width:44mm}}

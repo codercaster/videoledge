@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/academy/broadcast/"><title>Skill Passport • Videoledge Academy</title><link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="labs.css"><link rel="stylesheet" href="passport.css"><script defer src="labs.js"></script><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><script defer src="qr.js"></script><script defer src="passport.js"></script></head><body>
+<header><div class="wrap bar"><a class="brand" href="/academy/"><i></i>video<b>ledge</b></a><span class="by">× CoderCaster</span><div class="spacer"></div><a href="labs.html">All labs ↗</a></div></header>
+<main class="wrap">
+<div class="label orange">Production Labs &nbsp; / &nbsp; Videoledge Academy</div>
+<h1>Skill Passport</h1>
+<p id="message" role="status"></p>
+<div id="home" hidden>
+<section class="panel introCard">
+<div><div class="label orange">Final assessment</div><h2>Ready for the control room?</h2>
+<p>Eight random scenarios, one per lab. Score 7/8 within 30 minutes to earn a verifiable assessment certificate. Retakes are free. You can take the test at any time.</p></div>
+<button class="primary" id="start">Start assessment →</button></section>
+<div class="row"><h2 id="count"></h2><a href="career.html">Career Mode ↗</a></div>
+<p>Complete every exercise in a lab to earn its medal. These practice records stay in this browser.</p>
+<div id="medals"></div></div>
+<form id="paper" hidden>
+<div class="row"><h2>Final assessment</h2><button type="button" id="exit">Exit test</button></div>
+<p id="expires"></p><div id="questions"></div>
+<section class="panel">
+<label for="alias">Display name or alias (optional)</label>
+<input id="alias" maxlength="32" autocomplete="off" placeholder="Anonymous">
+<p>Leave blank to stay anonymous. Anyone with your link or QR can see this name, score and date. Shared copies cannot be recalled. Use a nickname if you prefer.</p>
+<button class="primary" id="grade">Check my answers →</button></section>
+</form>
+<section id="record" hidden>
+<div id="certificate" class="panel">
+<div class="row"><strong class="brand">video<b>ledge</b></strong><span class="label" id="verified"></span></div>
+<div class="label orange">Certificate of achievement</div>
+<h2>Production Labs</h2>
+<p>Final assessment · Camera, lighting, audio, studio, streaming, IP, fault recovery and live decisions</p>
+<h3 id="recipient"></h3>
+<div class="row"><div><strong id="result"></strong><p id="date"></p><p id="serial"></p></div>
+<a id="verify"><canvas width="440" height="440" id="qr" aria-label="Verify certificate"></canvas></a></div>
+<p>Scan to check this result at Videoledge. This self-directed assessment verifies a test score. Names are self-reported. Practice medals and professional qualifications are separate.</p>
+</div>
+<div class="tools" id="share">
+<button id="copy">Copy public link</button><a id="linkedin" target="_blank" rel="noopener noreferrer">Share on LinkedIn ↗</a><button id="print">Print certificate</button><button id="forget">Remove from this browser</button>
+<input id="link" readonly aria-label="Public profile link" hidden>
+</div>
+<a href="passport.html" id="own">Open your own passport →</a>
+</section>
+<footer><span>Videoledge × CoderCaster</span><a href="labs.html">Production Labs →</a></footer>
+</main></body></html>
