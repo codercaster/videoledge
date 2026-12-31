@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/academy/broadcast/"><title>Streaming Lab • Videoledge Academy</title>
+<link rel="stylesheet" href="desk.css"><link rel="stylesheet" href="labs.css"><link rel="stylesheet" href="stream.css"><script defer src="stream.js"></script></head><body>
+<header><div class="wrap bar"><a class="brand" href="/academy/"><i></i>video<b>ledge</b></a><span class="by">× CoderCaster</span><div class="spacer"></div><a href="labs.html">All labs</a><button id="shots">Scenarios</button></div></header>
+<main class="wrap"><div class="intro"><div><div class="label orange" id="step"></div><h1 id="title"></h1></div><div class="label" id="points"></div></div>
+<div class="grid"><section class="desk">
+<div class="monitor">
+<div class="row"><span class="label" id="route"></span><strong id="state"></strong></div>
+<div class="graph"><svg id="chart" viewBox="0 0 600 168" preserveAspectRatio="none" role="img" aria-label="Available capacity and required bandwidth per second"></svg><div id="cursor"></div></div>
+<div class="legend"><span>Primary</span><span>Backup</span><span>Required</span><small>Mb/s</small></div>
+<div class="row timeline"><button id="run">▶ Play</button><input id="scrub" aria-label="Inspect second" type="range" min="0" max="11" value="0"><output id="sec"></output></div>
+<div class="meters"><div>Load<strong id="load"></strong></div><div>Available<strong id="link"></strong></div><div>Lost frames<strong id="lost"></strong></div></div>
+<p id="event"></p></div>
+<div class="panel">
+<div class="row"><h2>Encoder</h2><span class="label" id="min"></span></div>
+<div class="options">
+<label>Resolution<select id="res"><option>720p</option><option>1080p</option><option>2160p</option></select></label>
+<label>Frame rate<select id="fps"><option value="25">25 fps</option><option value="50">50 fps</option></select></label>
+<label>Codec<select id="codec"><option>H.264</option><option>HEVC</option></select></label></div>
+<label class="slider">Video bitrate<input id="rate" type="range" min="1" max="24" step="0.5"><output id="mb"></output></label>
+<div class="options"><label>Backup<select id="backup"><option value="off">Off</option><option value="shared">Shared uplink</option><option value="separate">Independent</option></select></label><label>Link profile<select id="profile"><option>Venue</option><option>Busy Wi-Fi</option><option>Outage</option><option>Finals</option></select></label><button id="focus">Worst second</button></div>
+</div></section>
+<section class="side"><div class="row"><span class="label orange">Delivery brief</span><button id="restart">Reset</button></div>
+<p id="brief"></p><ul id="tasks"></ul><div id="feedback" role="status"></div>
+<div class="row"><button id="hint">Hint −15 XP</button><button class="primary" id="check">Check stream</button></div>
+<details><summary>How the simulation works</summary>
+<p>Each step represents one second. Required bandwidth is video plus 0.2 Mb/s of audio, with 10% transport overhead. At a fixed bitrate, changing codec or resolution alone leaves that load unchanged.</p>
+<p>The quality floor is a rule for this training scenario. It changes with resolution, frame rate and codec. Headroom is the unused share of the selected path’s capacity.</p>
+<p>Two redundant feeds carry identical data. A shared backup splits the primary capacity equally and fails with it. An independent backup has its own link. The receiver uses backup when primary is insufficient and backup is stronger.</p>
+<p>This simplified model assumes instant switching, constant bitrate, equal frame sizes and no buffer. Lost frames estimate the fraction of traffic above capacity, rounded up per second. No network test or real broadcast occurs.</p></details>
+</section></div><footer><span>Streaming Lab · 12-second simulation</span><a href="labs.html">View progress →</a></footer></main>
+<dialog id="modal"><div class="row"><h2>Scenarios</h2><button id="close" aria-label="Close">✕</button></div><div id="menu"></div></dialog></body></html>
