@@ -83,6 +83,15 @@ The source of episodes 2 to 6 is in `series/season1` (eps.py is the script, voic
 ## Openings
 For new videos only; finished ones stay as they are. Say the problem in 5 to 9 words, name one concrete thing, show what goes wrong, and put the key word in the first four words. Speak to "you". No greetings, no "in this video", no "it's not X, it's Y". Words a 13-year-old understands.
 
+## Writing order for a new video
+For new videos only, on top of Openings.
+1. Start from a question about something the viewer already owns: their webcam, their mic, their room. Not from a product or a guide.
+2. Find the answer and check it twice, in an official source.
+3. The first line is the strangest true part of the answer. Keep the reason for later: "Your face turns blue, and nobody touched the lights." comes before the monitor. Never make it stranger than the facts.
+4. Read all the lines aloud in your head as a stranger. Cut every line where attention drops.
+5. Every spoken line must change something in the picture. If nothing moves, the line goes.
+6. Muted check: look at the contact sheet and follow the story from pictures and headlines alone. If the problem and the fix are not clear, go back to step 3.
+
 ## What keeps people watching
 Measured on 31 Dec 2026, 12 videos on Instagram and TikTok, average time watched divided by length. Few views each, so a direction, not proof.
 - Best: one thing visibly going wrong on a person or a sound (blue face, grainy webcam, wall shadow, clipped mic): about 30% on TikTok and 45 to 60% on Instagram.
