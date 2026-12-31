@@ -88,6 +88,9 @@ Working technicians, mostly around 40 to 45: broadcast, live events, AV. No masc
 Do not dress a tip up as something else (wine, football, a restaurant). A theme is not a joke. No sketches, no invented comedy in the daily run.
 What the good references share: something real on screen in the first second (a test, a result, a number, a person), a question the viewer wants answered about himself, and a reason to send it to one exact person. If a new video has none of the three, do not make it.
 
+## Approved style: kinetic type (31 December, "Top!!")
+"Ten seconds to midnight", source in `factory/series/kinetic`. First video Goncalo loved in this line, so it is the reference for special videos: one true moment from a technician's working life, words that enter with the voice, the key word huge, a camera that never cuts, one line joining the scenes, real things moving (timecode, meters driven by the sound), and one exact person to send it to. Do not reuse its New Year idea. New ones in this style go to him before they are scheduled.
+
 ## Writing order for a new video
 For new videos only, on top of Openings.
 1. Start from a question about something the viewer already owns: their webcam, their mic, their room. Not from a product or a guide.
