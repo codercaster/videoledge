@@ -18,3 +18,14 @@ a{text-decoration:none;color:inherit}
 footer{padding:12px 0 42px;font-size:13px;color:#a8afbb}
 #access{scroll-margin-top:18px}
 @media(max-width:760px){.wrap{width:calc(100% - 32px)}.nav{height:58px;gap:10px;font-size:13px}.nav img{height:26px}.nav nav a:not(:first-child){display:none}.overview{align-items:flex-start;padding:14px;gap:8px;flex-direction:column}.overview span{font-size:13px}.links{gap:14px;font-size:14px}}
+.plans{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;padding:clamp(16px,3vw,34px);border:1px solid #67411e;background:radial-gradient(ellipse at top left,#302014,#10141b 68%);border-radius:16px;margin:0 auto 34px}
+.plans [hidden],.plans #loginStatus:empty{display:none}
+.plans h2{margin:8px 0;letter-spacing:-.04em;font-size:clamp(24px,2.4vw,36px);line-height:1.12}
+.plans strong,.plan-tag,#loginStatus{color:#ffb262}
+.plan-tag{font-size:12px;letter-spacing:.1em;font-weight:700}
+.plans p{color:#c6cdd6;margin:12px 0}
+.plans .action{width:fit-content;cursor:pointer;font-family:inherit}
+.plans input{background:#090c12;color:white;border:1px solid #555e68;border-radius:7px;display:block;width:100%;margin:5px 0 15px;padding:12px;font-size:16px}
+.plans .fine,.plans label{font-size:14px}
+.plans #student,#loginStatus{grid-column:1/-1}
+@media(max-width:760px){.plans{grid-template-columns:1fr;gap:16px}.plans form{border-top:1px solid #555;padding-top:12px}.plans .action{font-size:14px}.academy .nav nav{gap:4px}.academy .nav{gap:7px}}

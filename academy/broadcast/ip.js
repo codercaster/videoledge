@@ -16,14 +16,6 @@ const fields={
 const initial={audio:1,anc:2,domain:1,join:1,registry:1,stage:0,active:0,capacity:1,extra:0,merge:0,path:0,delay:0,window:1,fault:0}
 const scenarios=[
  ['Split the signal','ST 2110','The picture is up. Restore the interview audio and the ancillary data carrying captions.',{audio:0,anc:1},'audio anc','Select -30 for PCM audio and -40 for ancillary data.','ST 2110-20 carries uncompressed active video. Here -30 carries PCM audio and -40 carries ancillary data. Each stream has its own receiver.'],
- ['Find house time','PTP','The receiver sees packets but has no timing lock. The house grandmaster is on domain 24.',{domain:0},'domain','Match the receiver domain to 24.','PTP distributes a common time reference. This exercise assumes a reachable grandmaster, matching profiles and instant lock. Domain 24 is a studio choice.'],
- ['Join the right group','Multicast · IGMP','CAM 1 sends video to 239.10.1.10 on A. The receiver has joined the other camera group. Restore CAM 1.',{join:2},'join','Match the destination of CAM 1, ending in .10.','The host signals group membership with IGMP. In this example a snooping switch forwards the requested group to the receiver port. The querier and network are already working.'],
- ['Take camera two','NMOS · IS-04 / IS-05','Reconnect the controller to the studio registry. Stage CAM 2 for the video receiver, then activate the change. Keep the house audio.',{registry:0},'registry stage activate','Select Studio 01, choose CAM 2, then press Activate.','IS-04 provides discovery and registration. IS-05 manages connections. A staged change stays pending until activation. This controller updates the group for you. Active media can survive loss of discovery.'],
- ['Protect the port','Capacity planning','Keep the main feed and two extra monitoring feeds on A. Use the smallest port with at least 20% spare capacity.',{capacity:0,extra:2},'capacity extra','Three feeds at 2.4 Gb/s use 7.2 Gb/s. Choose the 10 Gb/s port.','Each exercise feed uses an assumed 2.4 Gb/s on the wire including overhead. Every extra feed is a different multicast group. We reject an overloaded route instead of predicting switch drops.'],
- ['Rebuild the sequence','ST 2022-7','Both legs have gaps. Configure a matching B copy and reconstruct every video packet at the receiver.',{merge:0,path:1,fault:1},'merge path','Set B to Duplicate and enable Merge A + B.','ST 2022-7 reconstructs one output from redundant RTP copies. A different camera cannot replace missing packets, even if its format matches.'],
- ['Beat the deadline','Path delay','B arrives 20 ms after A. Keep the receiver budget at or below 12 ms. Select a faster B route to recover the gaps.',{merge:1,delay:2,window:0,fault:1},'delay window','Try an 8 ms route with a 12 ms budget.','The packet trace marks late arrivals with L. This simplified receiver needs the missing copy by its playout deadline. Increasing that deadline also increases latency.'],
- ['Keep the show on air','Final challenge','Path A is down. Route CAM 2 via the controller, recover audio and house time, then deliver complete video over B within 12 ms.',{audio:0,domain:2,registry:0,path:2,delay:2,window:0,fault:2},'registry stage activate audio domain merge path delay window','Use Studio 01 and activate CAM 2. Set -30 and domain 24. Merge a duplicate from B at 8 ms with a 12 ms budget.','The controller sets the intended video feed, PTP sets timing and the redundant copy carries the picture. A is still offline. Restore it before relying on redundancy again.'],
- ['Free network','Sandbox','Experiment with every control. Try Common loss and see which packet neither path can recover.',{merge:1,fault:1},Object.keys(fields).concat('activate').join(' '),'','The trace covers video only. Audio, ANC, PTP and control use separate healthy networks unless explicitly changed. Each B route is provisioned for one video feed.']
 ]
 function evaluate(s){
  const load=2.4*(1+[0,2,3][s.extra]),cap=[1,10,25][s.capacity]
@@ -77,9 +69,10 @@ function render(){
  $('tasks').innerHTML=goals(i,s,r).map(([name,ok])=>'<li class="'+(ok?'green':'')+'">'+(ok?'✓ ':'○ ')+name+'</li>').join('')
  $('points').textContent=i===8?'Free play':xp+' XP · Best '+best(i)
  $('hint').hidden=done||i===8;$('hint').textContent=hinted?'View hint':'Hint −15 XP'
- $('check').textContent=i===8?'Test A outage':done?(first()<0?'View progress →':'Next scenario →'):'Verify output'
+ $('check').textContent=i===8?'Test A outage':done?(first()<0?'Unlock Pro →':'Next scenario →'):'Verify output'
 }
 function start(id){
+ if(id!==0){location.assign('/academy/#access');return}
  i=id;s={...initial,...scenarios[i][3]};done=hinted=false;xp=100
  $('modal').close();$('step').textContent='Broadcast IP Lab / '+(i===8?'Free network':'Scenario 0'+(i+1)+' of 08')
  $('title').textContent=scenarios[i][0];$('topic').textContent=scenarios[i][1]
@@ -98,7 +91,7 @@ $('restart').onclick=()=>start(i)
 $('hint').onclick=()=>{if(!hinted)xp=Math.max(10,xp-15);hinted=true;note(scenarios[i][5]);render()}
 $('check').onclick=()=>{
  if(i===8){s.fault=2;return refresh()}
- if(done){if(first()<0)location.href='labs.html';else start(first());return}
+ if(done){if(first()<0)location.href='/academy/#access';else start(first());return}
  const miss=goals(i,s,evaluate(s)).find(g=>!g[1])
  if(miss){xp=Math.max(10,xp-10);note('Still open · '+miss[0]);render();return}
  done=true;stats[i]=Math.max(xp,best(i));try{localStorage.setItem(key,JSON.stringify(stats))}catch{saved=false}
@@ -123,4 +116,6 @@ if(fromCareer){
  link.href='career.html'
  link.textContent='Career'
 }
-start(fromCareer?careerStep-1:Math.max(0,first()))
+start(0)
+
+;(()=>{const a=document.createElement('a');a.href='/academy/#access';a.textContent='Free exercise 01 · Unlock the full lab with Pro →';a.style.cssText='display:block;background:#302116;color:#ffc17a;padding:10px;text-align:center;font:600 14px system-ui';document.querySelector('header').after(a)})()

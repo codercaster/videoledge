@@ -33,21 +33,6 @@ const lessons=[
  ['Wire the studio','Connect all three sources. Keep the city shot on air while you line up the host.',
  'Tap a source on the left, then its destination on the right. Select Host on the preview bus after patching.',
  'A patch changes what reaches an input. Preview lets you inspect that feed without switching program.'],
- ['Take the host','Cut to Eva. Identify her with a lower third and keep the city ready for the next shot.',
- 'CUT swaps preview and program. Choose Eva Lee under Graphics and turn on Key 1.',
- 'The key sits downstream of the cut. It stays on program until you remove it.'],
- ['Bring up the mic','Put the host on Main L/R. The pre-fader peak is −24 dBFS. Aim for a program peak of −18 dBFS.',
- 'Route the mic to Main L/R and add 6 dB with the fader. The target is specific to this exercise.',
- 'With the mic routed, adding 6 dB raises the simulated peak from −24 to −18 dBFS.'],
- ['Align the voice','Video processing adds 80 ms at 50p. Match the audio path to the picture without changing the level.',
- 'One frame is 20 ms. Audio delay is an absolute setting. Set four frames in total.',
- 'At 50 frames per second, four frames take 80 ms. Matching both delays removes the offset.'],
- ['Roll the package','Clear the host graphic, close the mic and take Orbit to air. Cue Eva for the return.',
- 'Turn off Key 1 and Main L/R, select Replay on preview, then CUT. The old program becomes preview.',
- 'Audio and graphics are independent of picture selection. Check both buses when rolling a silent package.'],
- ['Back to the studio','A reset has disturbed the desk. Restore the host, her name, mic and sync. Keep the city ready in preview.',
- 'Check the patch first. Take Host to program and City to preview. Select Eva, enable Key 1 and Main L/R, then match the audio targets.',
- 'You rebuilt a complete signal chain. Check source, destination, mix, timing and graphics independently before handoff.']
 ]
 const storageKey='vl-studio-1'
 let records={},saved=true
@@ -123,6 +108,7 @@ function draw(){
 
 function message(text,good=false){$('feedback').textContent=text;$('feedback').className=good?'good':''}
 function start(j,state=initial(j)){
+ if(j!==0){location.assign('/academy/#access');return}
  $('modal').close();index=j;setup=structuredClone(state);s=structuredClone(state)
  selected=-1;score=100;hinted=done=false;history=[];undo=[]
  $('step').textContent='Live Studio / '+(j===6?'Sandbox':'Cue 0'+(j+1)+' of 06')
@@ -184,4 +170,6 @@ if(fromCareer){
  link.href='career.html'
  link.textContent='Career'
 }
-start(fromCareer?careerStep-1:Math.max(0,firstOpen()))
+start(0)
+
+;(()=>{const a=document.createElement('a');a.href='/academy/#access';a.textContent='Free exercise 01 · Unlock the full lab with Pro →';a.style.cssText='display:block;background:#302116;color:#ffc17a;padding:10px;text-align:center;font:600 14px system-ui';document.querySelector('header').after(a)})()

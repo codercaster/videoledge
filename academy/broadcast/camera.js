@@ -3,11 +3,6 @@ const labels=['Aperture','Shutter','ISO','Focus']
 const values=[['f/2','f/2.8','f/4','f/5.6','f/8','f/11'],['1/25','1/50','1/100','1/200','1/400','1/800'],[100,200,400,800,1600,3200,6400],['Wheel','Skyline']]
 const shots=[
  ['Find the light','The first take is dark. Open the iris until the meter reaches zero. Keep shutter and ISO fixed.',[4,2,2,0],0,[0],'Each step to the left opens the iris by one stop.','Moving from f/8 to f/4 admits four times as much light.'],
- ['Freeze the ride','Keep the wheel crisp. Use at least 1/400 s and recover the lost light with ISO.',[2,1,2,0],0,[1,2],'Two stops faster than 1/100 s needs two stops more ISO.','A shorter exposure reduces the streaks. Compare the grain in the sky after raising ISO.'],
- ['Isolate the wheel','Shoot wide open with the wheel sharp. Use shutter speed to protect the highlights.',[3,2,2,1],0,[0,1,3],'Select Wheel and f/2. Shorten the exposure until the meter returns to zero.','A wide aperture separates the wheel from the city. A faster shutter balances the extra light.'],
- ['Hold the skyline','Focus on the city. Stop down to f/8 or smaller. Keep ISO at 400 and allow motion trails.',[1,2,2,0],0,[0,1,3],'A larger f-number means a smaller opening. Try a full frame interval of 1/25 s.','At 25 fps, a 1/25 s exposure lasts a whole frame. Notice how the moving lights smear.'],
- ['After sunset','The light drops two stops. Film the wheel at 1/50 s, using the lowest ISO that gives normal brightness.',[2,2,4,0],-2,[0,1,2],'Open the lens all the way before you add gain.','At f/2 and 1/50 s, ISO 200 is enough. Opening the lens lets you use less gain.'],
- ['The final take','At dusk, hold focus on the wheel, limit motion blur to 1/200 s or faster and keep noise down at ISO 400 or below.',[3,1,4,1],-1,[0,1,2,3],'Try 1/200 s and ISO 400. Recover the remaining two stops with the lens.','You balanced focus, light, noise and movement in a single shot.']
 ]
 let j,v,done,hinted,xp,saved=true,stats={},compare=false
 const key='vl-camera-1'
@@ -94,11 +89,12 @@ function update(){
  $('val'+k).textContent=list[v[k]]
  })
  $('tasks').innerHTML=goals().map(([name,ok])=>'<li class="'+(ok?'green':'')+'">'+(ok?'✓ ':'○ ')+name+'</li>').join('')
- $('check').textContent=done?(first()<0?'View progress →':'Next shot →'):'Capture shot'
+ $('check').textContent=done?(first()<0?'Unlock Pro →':'Next shot →'):'Capture shot'
  $('hint').hidden=done;$('hint').textContent=hinted?'View hint':'Hint −15 XP'
  paint()
 }
 function start(id){
+ if(id!==0){location.assign('/academy/#access');return}
  j=id;v=shots[j][2].slice();xp=100;done=hinted=compare=false
  $('modal').close();$('step').textContent='Camera Lab / Shot 0'+(j+1)+' of 06'
  $('title').textContent=shots[j][0];$('brief').textContent=shots[j][1]
@@ -114,7 +110,7 @@ $('compare').onclick=()=>{compare=!compare;update()}
 $('restart').onclick=()=>start(j)
 $('hint').onclick=()=>{if(!hinted)xp=Math.max(10,xp-15);hinted=true;msg(shots[j][5]);update()}
 $('check').onclick=()=>{
- if(done){if(first()<0){location.href='labs.html';return}return start(first())}
+ if(done){if(first()<0){location.href='/academy/#access';return}return start(first())}
  const missing=goals().find(g=>!g[1])
  if(missing){xp=Math.max(10,xp-10);msg('Try again · '+missing[0]);update();return}
  done=true;stats[j]=Math.max(xp,best(j));try{localStorage.setItem(key,JSON.stringify(stats))}catch{saved=false}
@@ -133,4 +129,6 @@ if(fromCareer){
  link.href='career.html'
  link.textContent='Career'
 }
-start(fromCareer?careerStep-1:Math.max(0,first()));requestAnimationFrame(tick)
+start(0);requestAnimationFrame(tick)
+
+;(()=>{const a=document.createElement('a');a.href='/academy/#access';a.textContent='Free exercise 01 · Unlock the full lab with Pro →';a.style.cssText='display:block;background:#302116;color:#ffc17a;padding:10px;text-align:center;font:600 14px system-ui';document.querySelector('header').after(a)})()

@@ -18,7 +18,40 @@ function showProgress(){
  detail.textContent='The Attention Game · '+game+' / 8 exercises'
  if(game>0&&game<8){go.href='attention.html';go.textContent='Continue the game →'}
  else if(done===50){go.href='broadcast/passport.html';go.textContent='View Skill Passport →'}
- else if(done){go.textContent='Continue career →'}
+ else if(done){go.textContent='Continue labs →';go.href='broadcast/labs.html'}
 }
 window.addEventListener('pageshow',showProgress)
 window.addEventListener('storage',showProgress)
+const signIn=document.getElementById('signin'),statusLine=document.getElementById('loginStatus')
+async function account(action,body){
+ const res=await fetch('/api/academy?action='+action,{cache:'no-store',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})})
+ if(!res.ok)throw Error(({400:'Enter the purchase email and license key exactly as shown in Gumroad.',401:'Could not match this email and key to an active purchase.',429:'Too many attempts. Try again in ten minutes.'})[res.status]||'Access service unavailable. Please try again later.')
+ return res.json()
+}
+function displayMember(pro){
+ signIn.hidden=document.getElementById('offer').hidden=pro
+ document.getElementById('student').hidden=!pro
+ document.querySelector('nav a[href="#access"]').textContent=pro?'My Pro':'Pro · Sign in'
+ if(pro){
+  const next=document.getElementById('resumeLab')
+  next.textContent='Open course →';next.href='learn/index.html'
+ }
+}
+signIn.onsubmit=async e=>{
+ e.preventDefault()
+ const button=signIn.querySelector('button')
+ button.disabled=true;statusLine.textContent='Checking your purchase…'
+ try{
+  await account('login',Object.fromEntries(new FormData(signIn)))
+  signIn.reset()
+  if(!(await account('status')).pro)throw Error('Allow cookies for this site and sign in again.')
+  displayMember(true);document.getElementById('access').scrollIntoView();statusLine.textContent='Access confirmed.'
+ }catch(err){statusLine.textContent=err.message}
+ finally{button.disabled=false}
+}
+document.getElementById('logout').onclick=async()=>{
+ try{await account('logout',{});location.reload()}catch(err){statusLine.textContent=err.message}
+}
+window.addEventListener('pageshow',async()=>{
+ try{displayMember((await account('status')).pro)}catch(err){statusLine.textContent=err.message}
+})

@@ -7,48 +7,6 @@ const cases=[
 'Which route restores the skyline?',['Route IN 08 to OUT 03','Route IN 03 to OUT 08','Select camera 1 on program','Change camera 3 to 25p'],
 ['The camera enters on 08. The switcher listens to output 03. Routing connects those two points.','That reverses the endpoints. Output 08 feeds a different destination.','That covers the blackout, but the director still needs camera 3.','The receiver already supports 50p. A format change cannot reroute the signal.'],
 'Compare the input number at the patch with the source assigned to output 03.',2,'OUT 03 ← IN 08','Camera 3 now reaches switcher input 03. The receiver has locked to the moving skyline.','Rack Designer','https://codercaster.com/rack/'],
-['The guest is silent.','The producer hears the guest in headphones. The program meters are flat. Restore the interview without changing the mix level.','GUEST','MIX SILENT','PGM AUDIO · −∞',
-['Mic','Preamp','Mixer','Encoder'],['RF · STABLE','CH 4 · −18 dBFS','PFL ON · MAIN OFF','AUDIO 1/2 · −∞'],
-['The receiver shows steady RF and a speech signal.','Channel 4 peaks at −18 dBFS before the fader. The fader sits at unity.','Pre-fade listen feeds the headphones. The main stereo bus has no assignment from channel 4.','The encoder takes the main mix on channels 1 and 2. Both are silent.'],
-'Where should the guest go?',['Assign channel 4 to Main L/R','Turn up the headphone level','Raise preamp gain by 18 dB','Switch the encoder to channels 3/4'],
-['The monitor bus was working independently. The main mix now carries the guest to the encoder.','Headphones affect the operator, not the transmitted mix.','More gain still leaves the bus disconnected and may cause clipping.','Those channels carry no program mix. Trace the upstream assignment.'],
-'Follow the route to air, not the headphone route.',2,'PFL ON · MAIN ON','Left and right program meters now respond to the guest. The peak level is unchanged.','Audio setup guides','https://codercaster.com/guides/'],
-['The clap arrives early.','The reference flash and click leave the source together. At program output the click leads the flash by three frames. The show runs at 50p.','SYNC','AUDIO LEADS','3 FRAMES · 50p',
-['Source','Video FX','Audio FX','Output'],['FLASH = CLICK','VIDEO +80 ms','AUDIO +20 ms','AUDIO −3 FR'],
-['A test generator produces a simultaneous flash and click every second.','The required video processor adds four frames of delay. It must remain in circuit.','Audio already has 20 ms of delay. The control sets total delay, not extra delay.','The analyzer detects the audio event three frames before the video event.'],
-'Set the total audio delay.',['80 ms','60 ms','20 ms','140 ms'],
-['Each frame lasts 20 ms. Add 60 ms to the existing 20 ms so both paths take 80 ms.','60 ms is the correction, not the new total. The audio would still lead by one frame.','That leaves the original offset unchanged.','That overshoots, putting the sound three frames late.'],
-'Divide 1,000 ms by 50. Add three frames to the current audio delay.',2,'AUDIO +80 ms','Flash and click align on the program analyzer. Residual offset is zero frames.','Lip-sync calculator','lip-sync-calculator'],
-['The title has a black box.','The name graphic should float over the city. Instead, the entire bottom strip is opaque. Keep the approved artwork.','KEY 1','OPAQUE MATTE','KEY · FULL WHITE',
-['Design','Fill','Key','Mixer'],['RGBA · VALID','SDI 5 · COLOR','SDI 6 · MATTE','FILL 5 · KEY 7'],
-['The template has a transparent background and a solid orange tab.','Output 5 carries the color picture on black. This is the intended fill.','Output 6 carries a white title and black background. Output 7 carries solid white.','This external linear keyer uses white for opaque pixels and black for transparent pixels. Key 7 is all white.'],
-'Choose the correct fill and key.',['Fill 5 · Key 6','Fill 6 · Key 5','Fill 5 · Key 7 inverted','Reduce opacity to 50%'],
-['The color stays on 5. The matching grayscale matte on 6 determines which parts appear.','Swapping the signals replaces the artwork with a monochrome mask.','Inverting solid white makes the whole graphic transparent.','This fades both the unwanted box and the title.'],
-'Find the output that carries the shape of the letters.',3,'FILL 5 · KEY 6','The background is transparent. The title remains opaque over the moving shot.','CGRoll graphics','https://codercaster.com/#products'],
-['The replay will not lock.','A replay deck feeds a fixed-format 1080p50 switcher. Keep normal playback speed and preserve the show format.','VTR 01','NO LOCK','UNSUPPORTED FORMAT',
-['Clip','Deck','Link','Switcher'],['MASTER · 50p','SDI OUT · 25p','3G PATH · OK','FIXED · 50p'],
-['A matching 1080p50 version of the clip is loaded.','The deck has an output converter. Its current preset forces 1080p25.','A known-good 1080p50 source locks through the same cable.','This input accepts only 1080p50 and has no standards converter. The format is locked for the show.'],
-'Restore the replay feed.',['Set deck output to 1080p50','Change the show to 1080p25','Double the playback speed','Replace the tested cable'],
-['The source and switcher match. The output converter was changing the frame rate between them.','That changes the entire production and violates the brief.','Playback speed changes the action, not the configured output standard.','A compatible signal already passed the cable test.'],
-'Look for a conversion between two matching endpoints.',1,'SDI OUT · 50p','The switcher reports 1080p50 lock and the replay runs at normal speed.','Recording time calculator','hyperdeck-record-time-calculator'],
-['The remote feed breaks up.','The contribution link drops packets. Keep the current picture settings and retain at least 20% free capacity on the link.','LINK A','PACKET LOSS','BUFFER · UNDERRUN',
-['Encoder','Network','Traffic','Decoder'],['STREAM · 64 Mb/s','LINK · 100 Mb/s','BACKUP · 48 Mb/s','LOSS · 6%'],
-['The measured stream load is 64 Mb/s including overhead. The picture settings are approved.','The usable capacity is 100 Mb/s. This show allows a total of 80 Mb/s including background traffic.','A backup job shares this link. Its current cap is 48 Mb/s. The job must keep running.','Packets arrive in bursts and the decoder reports loss. The local encoder preview is clean.'],
-'Set the fastest safe backup cap.',['16 Mb/s','36 Mb/s','20 Mb/s','Pause the backup'],
-['80 minus 64 leaves 16 Mb/s for backup traffic. This keeps 20 Mb/s free.','The total would reach 100 Mb/s, leaving no reserve.','84 Mb/s leaves only 16% spare.','Pausing would free capacity, but the backup must continue.'],
-'Subtract the measured stream from the allowed total, not from the full link speed.',2,'BACKUP · 16 Mb/s','The model now reports 80% load. The decoder buffer recovers and packet loss clears.','NDI & SRT calculator','ndi-srt-bandwidth-calculator'],
-['The graphics drift.','A lower third starts on cue but drifts over time. One clock is free-running. All devices must follow the same house reference.','REF','REF UNLOCKED','OFFSET +2 FR',
-['Master','DA','Graphics','Mixer'],['HOUSE · 50 Hz','OUT 4 · VALID','REF · INTERNAL','REF · LOCKED'],
-['The master provides the required compatible tri-level reference.','Distribution amplifier output 4 reaches the graphics card. The input monitor confirms a valid reference.','The card is configured to run on its internal oscillator. The external reference input is valid.','The switcher follows house sync. The graphics input requires a common reference in this system.'],
-'How do you stop the drift?',['Lock graphics to external reference','Move the graphic two frames earlier','Reset the timecode display','Switch the mixer to internal'],
-['Locking the graphics output to the same timing source prevents the independent clocks from drifting.','A fixed offset corrects only a single moment. The clocks keep drifting.','Timecode labels frames. Resetting the display does not lock the video clocks.','That creates another independent clock.'],
-'Check which device receives a valid reference but ignores it.',2,'REF · EXTERNAL','The graphics card reports external lock. After alignment the offset remains stable.','Broadcast tools','https://codercaster.com/tools/'],
-['The show runs long.','You go live at 18:00:00. The next bulletin starts at 18:12:00 sharp. Only the interview can be shortened. Use the entire slot.','RUN','OVER +00:45','NEXT · 18:12:00',
-['Opening','Report','Interview','Close'],['OPEN · 01:15','PACKAGE · 04:30','GUEST · 06:00','CLOSE · 01:00'],
-['The opening sequence is fixed at 75 seconds.','The package is approved at four minutes and thirty seconds.','The guest has a six-minute slot. Adjust its duration in 15-second steps.','The closing credits are fixed at one minute. Current end time is 18:12:45.'],
-'Set the new interview duration.',['05:15','05:45','04:45','06:45'],
-['Fixed items total 06:45. The remaining 05:15 brings the close exactly to 18:12:00.','That cuts 15 seconds, leaving a 30-second overrun.','That would finish 30 seconds too early.','Adding 45 seconds would double the overrun.'],
-'Subtract the three fixed items from twelve minutes.',2,'GUEST · 05:15','The simulated clock reaches the handoff exactly at 18:12:00.','Rundown calculator','rundown-timing-calculator']
 ]
 const key='vl-broadcast-v1'
 let stats={},saved=true
@@ -89,6 +47,7 @@ function tick(){
  if(n===0){phase='expired';clearInterval(timer);$('modal').close();render()}
 }
 function start(id,timed=false){
+ if(id!==0){location.assign('/academy/#access');return}
  clearInterval(timer);i=id;c=cases[i];node=0;seen=new Set([0]);wrong=new Set();phase='inspect';hint=false;paidHint=false;pick=null;points=100
  order=[0,1,2,3];for(let j=3;j>0;j--){let k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}
  end=timed?Date.now()+120000:0
@@ -139,7 +98,7 @@ $('controls').onclick=e=>{
 $('hint').onclick=()=>{if(!paidHint)points-=15;hint=paidHint=true;render()}
 $('apply').onclick=()=>{
  if(phase==='expired')return start(i,!!end)
- if(phase==='done'){if(count()===8)return report();let j=(i+1)%8;while(best(j))j=(j+1)%8;return start(j,!!end)}
+ if(phase==='done'){return location.assign('/academy/#access');let j=(i+1)%8;while(best(j))j=(j+1)%8;return start(j,!!end)}
  tick();if(phase==='expired')return
  if(phase==='verify'){
  if(node!==3)return
@@ -171,4 +130,6 @@ if(fromCareer){
  link.href='career.html'
  link.textContent='Career'
 }
-start(fromCareer?careerStep-1:Math.max(0,cases.findIndex((_,j)=>!best(j))))
+start(0)
+
+;(()=>{const a=document.createElement('a');a.href='/academy/#access';a.textContent='Free exercise 01 · Unlock the full lab with Pro →';a.style.cssText='display:block;background:#302116;color:#ffc17a;padding:10px;text-align:center;font:600 14px system-ui';document.querySelector('header').after(a)})()

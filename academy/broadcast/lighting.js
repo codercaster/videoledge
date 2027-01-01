@@ -9,12 +9,6 @@ const fill=[[1,0,45,45],[1,1,15,15],[1,2,25,25],[1,3,5600,5600]]
 const rim=[[2,0,120,150],[2,1,30,45],[2,2,40,60],[2,3,6800,6800]]
 const lessons=[
  ['Shape the face','Move the key off the camera axis. Light from camera left and above the eyes.',0,[[0,0,50,5600],[45,15,0,5600],[135,30,0,6800]],key,'Choose Key. Set angle to −45°, height to 30° and power to 75%.','Notice how the nose casts a shadow to the right. Moving the key gives the face depth.'],
- ['Lift the shadows','Keep the key in place. Add a weaker fill from the opposite side to reveal the shadow cheek.',1,[base[0],[-45,15,0,5600],[135,30,0,6800]],fill,'Choose Fill. Move it to +45° and raise power to 25%.','The fill opens the shadows while the key still defines the shape. Compare the cheeks.'],
- ['Separate the silhouette','Place a cool rim behind the subject on camera right. Watch the edge of the hair and shoulder.',2,[base[0],base[1],[60,15,0,5600]],rim,'Choose Rim. Try +135°, 30° high, 50% power and 6800 K.','The backlight draws a cool edge around the subject without flattening the face.'],
- ['Warm the interview','The camera stays at 5600 K. Warm the key and keep a cooler edge for contrast.',0,[base[0],base[1],[135,30,50,3200]],[[0,3,3200,3600],[2,3,6400,7200]],'Lower Key colour to 3200 K. Switch to Rim and raise it to 6800 K.','The fixed white balance makes the lower Kelvin key look warm and the higher Kelvin rim look cool.'],
- ['Go low-key','Make a dramatic side-lit portrait. Let the far cheek fall into shadow while retaining the edge light.',0,base,[[0,0,-90,-75],[0,2,60,80],[1,2,0,5],[2,2,40,60]],'Move Key to −75°. Choose Fill and drop power to 5% or less.','Moving the key towards the side and reducing fill increases contrast across the face.'],
- ['Build the full rig','Recreate a neutral three-point interview setup with a cool edge. Start with all three lamps off.',0,[[0,0,0,3200],[0,0,0,3200],[0,0,0,3200]],[...key,...fill,...rim],'Work down the list. Key and Fill sit on opposite sides. The Rim belongs behind the subject.','You built the rig from scratch. Use the free studio to try different moods.'],
- ['Free studio','Try any combination. Save a reference and compare it with your next lighting setup.',0,base,[]]
 ]
 const storeKey='vl-lighting-1'
 let stats={},saved=true
@@ -53,10 +47,11 @@ function update(){
  $('tasks').innerHTML=targets().map(t=>'<li class="'+(pass(t)?'green':'')+'">'+(pass(t)?'✓ ':'○ ')+text(t)+'</li>').join('')
  $('points').textContent=index===6?'Free play':xp+' XP · Best '+best(index)
  $('hint').hidden=done||index===6;$('hint').textContent=hinted?'View hint':'Hint −15 XP'
- $('check').textContent=index===6?'Set reference':done?(first()<0?'View progress →':'Next setup →'):'Check setup'
+ $('check').textContent=index===6?'Set reference':done?(first()<0?'Unlock Pro →':'Next setup →'):'Check setup'
  paint()
 }
 function start(i){
+ if(i!==0){location.assign('/academy/#access');return}
  $('modal').close();index=i
  const [title,brief,lamp,settings]=lessons[i]
  selected=lamp;rig=copy(settings);reference=copy(settings);before=done=hinted=false;xp=100
@@ -80,7 +75,7 @@ $('hint').onclick=()=>{if(!hinted)xp=Math.max(10,xp-15);hinted=true;feedback(les
 $('check').onclick=()=>{
  before=false
  if(index===6){reference=copy(rig);feedback('Reference saved. Change the lights and press Compare.',true);update();return}
- if(done){if(first()<0)location.href='labs.html';else start(first());return}
+ if(done){if(first()<0)location.href='/academy/#access';else start(first());return}
  const missing=targets().find(t=>!pass(t))
  if(missing){selected=missing[0];xp=Math.max(10,xp-10);feedback('Still open · '+text(missing));update();return}
  done=true;stats[index]=Math.max(best(index),xp)
@@ -100,4 +95,6 @@ if(fromCareer){
  link.href='career.html'
  link.textContent='Career'
 }
-start(fromCareer?careerStep-1:Math.max(0,first()))
+start(0)
+
+;(()=>{const a=document.createElement('a');a.href='/academy/#access';a.textContent='Free exercise 01 · Unlock the full lab with Pro →';a.style.cssText='display:block;background:#302116;color:#ffc17a;padding:10px;text-align:center;font:600 14px system-ui';document.querySelector('header').after(a)})()

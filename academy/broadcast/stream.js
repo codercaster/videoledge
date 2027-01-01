@@ -6,12 +6,6 @@ const profiles=[
 ]
 const sessions=[
  ['Fit the uplink','A concert feed breaks up when the venue connection dips. Keep the requested format and leave at least 10% spare capacity.',[1,25,0,9,0,0],['rate'],10,'At the weakest point you have 8 Mb/s. Try 6 Mb/s of video.','The lowest capacity matters more than the opening reading. Remember to budget for audio and overhead.'],
- ['Meet the receiver','This client accepts only H.264 at 720p25. Meet the delivery spec even though the current signal fits the connection.',[1,50,1,6,0,0],['res','fps','codec','rate'],0,'Set 720p, 25 fps and H.264. A 4 Mb/s video stream meets this brief.','A healthy connection cannot fix a format the receiver rejects.'],
- ['Keep the action sharp','Deliver 720p50 sport over busy Wi-Fi. Both codecs are accepted. Preserve motion and meet the quality floor.',[0,25,0,5,0,1],['fps','codec','rate'],0,'Choose 50 fps and HEVC. Try 3.5 Mb/s to fit the 5 Mb/s dip.','HEVC lowers the exercise quality floor. The link only sees a saving once you reduce the bitrate.'],
- ['Leave room for traffic','Keep the H.264 encoder and 25 fps. Leave at least 20% of the busy link unused, even in the worst second.',[1,25,0,4,0,1],['res','rate'],20,'Try 720p at 3 Mb/s. The weakest second allows 4 Mb/s including overhead.','The smaller frame lets you satisfy the quality target at a lower bitrate.'],
- ['Survive a blackout','The venue loses its main internet connection for three seconds. Keep the 1080p feed alive throughout.',[1,25,0,6,1,2],['backup'],0,'Select Independent. Two feeds on one failed uplink disappear together.','The receiver now switches to the independent link during the outage.'],
- ['Stream the final','Deliver a 1080p50 final through a complete primary outage. Meet the quality floor and keep at least 15% spare capacity.',[2,25,0,12,0,3],['res','fps','codec','rate','backup'],15,'Use 1080p50, HEVC and 5.5 Mb/s. Give the backup an independent path.','You planned for both paths. The backup must sustain the show on its own.'],
- ['Free stream','Try all four network profiles. Change a single control, then inspect the worst second to see what happened.',[1,50,1,6,2,3],['res','fps','codec','rate','backup','profile'],0]
 ]
 function simulate([r,f,c,rate,b,p]){
  const floor=[[[3,5],[6,9],[14,22]],[[2,3.5],[4,5.5],[9,14]]][c][r][f===50?1:0]
@@ -92,10 +86,11 @@ function update(){
  $('tasks').innerHTML=goals(index,v,m).map(([name,ok])=>'<li class="'+(ok?'green':'')+'">'+(ok?'✓ ':'○ ')+name+'</li>').join('')
  $('points').textContent=index===6?'Free play':xp+' XP · Best '+best(index)
  $('hint').hidden=done||index===6;$('hint').textContent=hinted?'View hint':'Hint −15 XP'
- $('check').textContent=index===6?'Inspect weakest link':done?(first()<0?'View progress →':'Next scenario →'):'Check stream'
+ $('check').textContent=index===6?'Inspect weakest link':done?(first()<0?'Unlock Pro →':'Next scenario →'):'Check stream'
  chart();inspect()
 }
 function start(i){
+ if(i!==0){location.assign('/academy/#access');return}
  stop();$('modal').close();index=i;sec=0;xp=100;done=hinted=false
  v=sessions[i][2].slice()
  $('step').textContent='Streaming Lab / '+(i===6?'Sandbox':'Scenario 0'+(i+1)+' of 06')
@@ -112,7 +107,7 @@ $('restart').onclick=()=>start(index)
 $('hint').onclick=()=>{if(!hinted)xp=Math.max(10,xp-15);hinted=true;note(sessions[index][5]);update()}
 $('check').onclick=()=>{
  stop()
- if(done){if(first()<0)location.href='labs.html';else start(first());return}
+ if(done){if(first()<0)location.href='/academy/#access';else start(first());return}
  const miss=goals(index,v,m).find(t=>!t[1])
  if(index===6||miss){
  sec=m.worst
@@ -136,4 +131,6 @@ if(fromCareer){
  link.href='career.html'
  link.textContent='Career'
 }
-start(fromCareer?careerStep-1:Math.max(0,first()))
+start(0)
+
+;(()=>{const a=document.createElement('a');a.href='/academy/#access';a.textContent='Free exercise 01 · Unlock the full lab with Pro →';a.style.cssText='display:block;background:#302116;color:#ffc17a;padding:10px;text-align:center;font:600 14px system-ui';document.querySelector('header').after(a)})()

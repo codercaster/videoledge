@@ -59,7 +59,7 @@ function open(key,type,token){
  c.setAAD(Buffer.from(type));c.setAuthTag(buf.subarray(-16))
  return JSON.parse(Buffer.concat([c.update(buf.subarray(12,-16)),c.final()]))
 }
-module.exports=(req,res)=>{
+module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('X-Content-Type-Options','nosniff')
  const fail=(status,error)=>res.status(status).json({error})
@@ -72,6 +72,10 @@ module.exports=(req,res)=>{
    const [issued,score,name]=open(key,'vl-pass-1',token)
    return res.json({issued,score,name})
   }
+  if(action!=='start'&&action!=='grade')throw Error()
+  const {member}=require('../lib/member')
+  const student=await member(req,res)
+  if(!student)return fail(401,'Sign in to Academy Pro to take the assessment.')
   if(action==='start'){
    const expected=[]
    const questions=shuffle(bank.slice()).map(group=>{
@@ -79,11 +83,12 @@ module.exports=(req,res)=>{
     const answer=options[0];shuffle(options);expected.push(options.indexOf(answer))
     return {prompt,options}
    })
-   return res.json({questions,token:seal(key,'vl-test-1',[Date.now(),expected])})
+   return res.json({questions,token:seal(key,'vl-test-1',[Date.now(),expected,student.id])})
   }
   if(action!=='grade'||!Array.isArray(answers)||answers.length!==8||!answers.every(x=>[0,1,2].includes(x)))throw Error()
   if(typeof alias!=='string'||alias.length>32||!/^[\p{L}\p{M} .’'-]*$/u.test(alias))return fail(400,'Use up to 32 letters, spaces, dots, apostrophes or hyphens.')
-  const [start,expected]=open(key,'vl-test-1',token)
+  const [start,expected,id]=open(key,'vl-test-1',token)
+  if(id!==student.id)throw Error()
   if(Date.now()-start>1800000)return fail(410,'Your paper expired. Start a new assessment.')
   const score=expected.filter((v,i)=>answers[i]===v).length
   if(score<7)return res.json({score})

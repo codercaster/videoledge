@@ -39,5 +39,15 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/academy/learn/:file",
+      "destination": "/api/academy?action=asset&file=:file"
+    },
+    {
+      "source": "/academy/learn",
+      "destination": "/api/academy?action=asset&file=index.html"
+    }
   ]
 }

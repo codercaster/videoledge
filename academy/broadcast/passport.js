@@ -9,6 +9,7 @@ function message(text){
 }
 async function request(data){
  const r=await fetch('/api/passport',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)})
+ if(r.status===401){location.assign('/academy/#access');throw Error('Sign in to Academy Pro.')}
  const result=await r.json()
  if(!r.ok)throw Error(result.error||'Please retry.')
  return result

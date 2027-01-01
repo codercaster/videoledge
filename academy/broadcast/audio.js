@@ -2,12 +2,6 @@ const $=id=>document.getElementById(id)
 const clean=[0,0,0,0,1,0]
 const levels=[
  ['Find the level','A quiet recording needs a peak near −12 dBFS. Listen to the final two knocks and bring up input trim.',[-18,0,0,0,1,0],[0],'Raise trim by 12 dB from its starting value.','Trim raises the entire signal. Notice how the soft rustle comes up with the knocks.'],
- ['Catch the hidden clip','The output meter looks safe, but the input is overloaded. Restore clean transients and keep the peak near −6 dBFS.',[12,0,0,0,1,-12],[0,5],'Start at 0 dB trim and 0 dB output. Compare the knocks.','The output fader could only turn down an already clipped signal. Here you could return to the clean source and reduce trim.'],
- ['Remove the buzz','Listen between the knocks. A 120 Hz hum sits under the recording. Cut the low band by at least 15 dB.',clean,[1],'Reduce 120 Hz to −18 dB. Try headphones at low volume if your speakers miss the low end.','The narrow cut reduces the hum. A little noise remains and some low end is lost.'],
- ['Tame the snap','A 9 dB boost has made the clapper sound harsh. Undo it with the presence EQ.',clean,[2],'The presence band is 3.5 kHz. Use the opposite gain.','The matching cut cancels the boost. Compare A and B at a comfortable volume.'],
- ['Control the peaks','Compress the knocks by about 8 dB. Bring the peak back near −6 dBFS with output gain.',clean,[3,4,5],'Try a −18 dB threshold, a 3:1 ratio and +8 dB output.','The soft sounds now sit closer to the loud knocks. Listen to the paper at the same peak level.'],
- ['Deliver the mix','Fix the hot input, reduce hum and harshness, then control the dynamics. Keep the final peak near −6 dBFS.',[12,0,0,0,1,-12],[0,1,2,3,4,5],'Try 0 dB trim, −18 dB at 120 Hz, −9 dB at 3.5 kHz, −18 dB threshold, 3:1 and +8 dB output.','You corrected overload before EQ, controlled the peaks and restored the delivery level.'],
- ['Free mix','Experiment on the studio recording or load a short audio file from your device. Compare your mix with the clean input.',clean,[0,1,2,3,4,5]]
 ]
 const controls=[['Input trim',-24,18],['120 Hz',-24,12],['3.5 kHz',-15,12],['Threshold',-36,0],['Ratio',1,10],['Output',-24,18]]
 const key='vl-audio-1'
@@ -104,7 +98,7 @@ function update(){
  $('tasks').innerHTML=goals().map(([n,ok])=>'<li class="'+(ok?'green':'')+'">'+(ok?'✓ ':'○ ')+n+'</li>').join('')
  $('points').textContent=index===6?'Free play':xp+' XP · Best '+best(index)
  $('hint').hidden=done||index===6;$('hint').textContent=hinted?'View hint':'Hint −15 XP'
- $('check').textContent=index===6?'Restore flat mix':done?(first()<0?'View progress →':'Next session →'):'Check mix'
+ $('check').textContent=index===6?'Restore flat mix':done?(first()<0?'Unlock Pro →':'Next session →'):'Check mix'
 }
 function reset(){
  settings=levels[index][2].slice();base=result=mix(src,settings)
@@ -113,6 +107,7 @@ function reset(){
  note(index===6?'Your file stays in memory until you leave this session.':'Listen to A, adjust B, then compare. An incomplete check costs 10 XP.')
 }
 function start(i){
+ if(i!==0){location.assign('/academy/#access');return}
  job++;pause(true);$('modal').close();index=i
  src=prepare(original,i===2||i===5,i===3||i===5)
  $('load').hidden=i!==6;$('file').value=''
@@ -132,7 +127,7 @@ $('hint').onclick=()=>{if(!hinted)xp=Math.max(10,xp-15);hinted=true;note(levels[
 $('restart').onclick=reset
 $('check').onclick=()=>{
  if(index===6)return reset()
- if(done){if(first()<0)location.href='labs.html';else start(first());return}
+ if(done){if(first()<0)location.href='/academy/#access';else start(first());return}
  if(prior){prior=false;display()}
  const open=goals().find(g=>!g[1])
  if(open){xp=Math.max(10,xp-10);note('Try again · '+open[0]);update();return}
@@ -178,7 +173,9 @@ async function boot(){
  locked.forEach(el=>el.disabled=true)
  try{
  original=await decode(Uint8Array.from(atob(take64),c=>c.charCodeAt(0)).buffer)
- locked.forEach(el=>el.disabled=false);start(fromCareer?careerStep-1:Math.max(0,first()))
+ locked.forEach(el=>el.disabled=false);start(0)
  }catch{$('status').textContent='Could not load studio audio. Try a browser with Web Audio and MP3 support.'}
 }
 boot()
+
+;(()=>{const a=document.createElement('a');a.href='/academy/#access';a.textContent='Free exercise 01 · Unlock the full lab with Pro →';a.style.cssText='display:block;background:#302116;color:#ffc17a;padding:10px;text-align:center;font:600 14px system-ui';document.querySelector('header').after(a)})()
