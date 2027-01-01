@@ -18,7 +18,7 @@ Four per video. The first is the hook, the last is the payoff. An end card is ad
 
 | w | values |
 |---|---|
-| person | glasses 1, glare 1 (light in the lenses) to 0, noise 0-1, light 0-1, lamp .5-1 (distance), shadow 0-1, tint -1 orange to 1 blue, wob 1, flick 1 (dark flicker bars) to 0 |
+| person | glasses 1, glare 1 (light in the lenses) to 0, noise 0-1, light 0-1, lamp .5-1 (distance), shadow 0-1, tint -1 orange to 1 blue, wob 1, flick 1 (dark flicker bars) to 0, hunt 1 (focus going blurry and sharp, yellow brackets) to 0 (sharp, green brackets) |
 | sync | off: ms between picture and sound, 0 shows IN SYNC |
 | clap | none |
 | number | t (text such as "1/50", "22", "5600K") or n (counts up; 4 shows "4x", -12 shows "-12") |
@@ -40,6 +40,8 @@ Four per video. The first is the hook, the last is the payoff. An end card is ad
 | side | pick 0 (microphone with A at the top and B at the side) or 1 (B is the answer); g 1 (person talking into the side) |
 | cache | c 0 (choppy picture, red bar over the editing timeline) to 1 (blue bar, smooth) |
 | glow | w 0 (blue screen light on a face at a desk) to 1 (warm screen, normal face) |
+| desk | m 0 (mic on the desk, voice bouncing off the top) to 1 (mic on an arm near the mouth); YOU and ROOM bars |
+| cam | on 0 (camera screen OFF) to 1 (live); k 0 to 3: how many of USB POWER, HEAT LIMIT, RESOLUTION are ticked (countdown format) |
 
 New pictures go in `W` in `build/engine.html`: a function `(t, v)` that draws around 0,0 within about 860 x 700.
 
