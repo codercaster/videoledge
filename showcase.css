@@ -107,3 +107,5 @@
 @media(max-width:375px){.choices .action{padding:0 8px;font-size:12px}.counter{display:none}#pause{margin-right:auto}.feature{height:515px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.feature{animation:none}.cover{transition:none}}
 .guide-name{font:inherit;margin:0}
+@media(max-width:760px){.shelf .rowhead a{white-space:nowrap}.navlinks .academy-link{display:block}.rowhead h2{flex-shrink:1}.shelf .rowhead{flex-wrap:wrap}}
+@media(max-width:370px){.feature .kicker{max-width:95%}.choices{gap:5px}.choices .action{padding:0 7px;font-size:12px}.shelf .rowhead h2{font-size:18px}}
