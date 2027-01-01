@@ -1,18 +1,24 @@
-const el=id=>document.getElementById(id),form=document.querySelector('form')
-const modules=['The Attention Game','Camera & Light','Editing Timeline','FIZZ soda ad','AI Prompt Studio','Color Grading','Storyboard Builder','Sound Design','Retention Simulator']
-const routes=['attention','studio','timeline','fizz','prompt','grade','board','sound','retention']
-const sizes=[8,5,5,4,5,5,5,5,5]
-function map(counts){
- el('modules').replaceChildren()
- modules.forEach((name,i)=>{
-  const li=document.createElement('li'),a=document.createElement(i?'div':'a'),n=document.createElement('b'),s=document.createElement('span')
-  n.textContent='0'+(i+1)
-  s.textContent=counts?counts[i]+' / '+sizes[i]:i?'Soon':'Free →'
-  if(!i)a.href='attention.html';else a.className='upcoming'
-  a.append(n,name,s);li.append(a);el('modules').append(li)
+function showProgress(){
+ const data=labs.map(([,,key,n])=>labScores(key,n))
+ let game=0
+ try{game=Math.max(Number(localStorage.getItem('earned-0'))||0,JSON.parse(localStorage.getItem('vl-attention-1'))?.best||0)}catch{}
+ if(!Number.isInteger(game)||game<0||game>8)game=0
+ const done=data.flat().filter(Boolean).length
+ const xp=data.flat().reduce((sum,x)=>sum+x,0)
+ document.querySelectorAll('[data-lab]').forEach(tile=>{
+  const i=Number(tile.dataset.lab)
+  if(i>8)return
+  const count=i===8?game:data[i].filter(Boolean).length
+  const max=i===8?8:labs[i][3]
+  if(count)tile.querySelector('small').textContent=count===max?'✓ Complete':count+' / '+max+' done'
  })
+ const summary=document.getElementById('summary'),detail=document.getElementById('detail'),go=document.getElementById('resumeLab')
+ if(!done&&!game)return
+ summary.textContent=done+' / 50 lab exercises · '+xp+' XP'
+ detail.textContent='The Attention Game · '+game+' / 8 exercises'
+ if(game>0&&game<8){go.href='attention.html';go.textContent='Continue the game →'}
+ else if(done===50){go.href='broadcast/passport.html';go.textContent='View Skill Passport →'}
+ else if(done){go.textContent='Continue career →'}
 }
-map()
-let local=0
-try{local=Math.min(8,Math.max(0,Number(localStorage.getItem('earned-0'))||0))}catch{}
-if(local){el('saved').textContent=local+' / 8 exercises complete in this browser';el('start').textContent=local===8?'View my shot list →':'Continue playing →'}
+window.addEventListener('pageshow',showProgress)
+window.addEventListener('storage',showProgress)

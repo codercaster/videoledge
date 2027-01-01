@@ -114,7 +114,7 @@ function render(){
  if(n===5)w=select(['Closing line',...cta],0)+range('Start of closing shot',2.5,5.5,.1,1)
  if(n===6)w=fields.map(select).join('')+'<div class="note" id="prompt">'+promptText()+'</div>'
  if(n===7)w=fix.map(select).join('')
- if(n===8){w='<textarea readonly aria-label="Production plan">'+plan()+'</textarea><div class="row"><button id="copyPlan">Copy plan</button><button id="downloadPlan">Save .txt ↓</button></div><a href="shoe.webp" download="Rain-Run-Reference.webp">Download the reference image ↓</a>';$('next').disabled=false;$('tip').textContent='Next, direct a fragrance campaign in the 3D studio.'}
+ if(n===8){w='<textarea readonly aria-label="Production plan">'+plan()+'</textarea><div class="row"><button id="copyPlan">Copy plan</button><button id="downloadPlan">Save .txt ↓</button></div><a href="shoe.webp" download="Rain-Run-Reference.webp">Download the reference image ↓</a>';$('next').disabled=false;$('tip').textContent='Your shot list is ready. Try Camera Lab next to practise exposure and focus.'}
  $('work').innerHTML=w;stop(n===5?q[1]:n===7?2.6:0);check();if(n===8)play(0)
 }
 async function copyPlan(){try{await navigator.clipboard.writeText(plan());$('tip').textContent='Copied to clipboard.'}catch{document.querySelector('textarea').select();$('tip').textContent='Text selected. Choose Copy.'}}
