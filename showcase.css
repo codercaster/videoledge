@@ -109,3 +109,16 @@
 .guide-name{font:inherit;margin:0}
 @media(max-width:760px){.shelf .rowhead a{white-space:nowrap}.navlinks .academy-link{display:block}.rowhead h2{flex-shrink:1}.shelf .rowhead{flex-wrap:wrap}}
 @media(max-width:370px){.feature .kicker{max-width:95%}.choices{gap:5px}.choices .action{padding:0 7px;font-size:12px}.shelf .rowhead h2{font-size:18px}}
+.nav .quick-academy{display:none}
+@media(max-width:760px){
+ .nav .quick-academy{display:block;color:#ffad4d;font-size:14px;font-weight:700;margin-left:auto;margin-right:22px}
+ .feature{height:458px}
+ .feature .focus{margin-block:0;padding-bottom:61px}
+ .backdrop{bottom:24%}
+ .backdrop:after,.backdrop.shoe:after{background:linear-gradient(0deg,#080a0e 0%,#080a0eef 21%,#080a0e77 47%,transparent 72%)}
+ .feature h2{text-shadow:0 2px 10px #0009}
+ .kicker{text-shadow:0 1px 5px #000}
+ .backdrop.shoe{background-position:center 80%}
+ .choices .action{padding:0 10px}
+}
+@media(max-width:375px){.feature{height:485px}.choices .action{padding:0 8px}.nav .quick-academy{margin-right:14px}}
