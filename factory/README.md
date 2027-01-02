@@ -93,6 +93,7 @@ What the good references share: something real on screen in the first second (a 
 
 ## Approved style: kinetic type (31 December, "Top!!")
 "Ten seconds to midnight", source in `factory/series/kinetic`. First video Goncalo loved in this line, so it is the reference for special videos: one true moment from a technician's working life, words that enter with the voice, the key word huge, a camera that never cuts, one line joining the scenes, real things moving (timecode, meters driven by the sound), and one exact person to send it to. Do not reuse its New Year idea. New ones in this style go to him before they are scheduled.
+Keep a special video at least 3 hours away from any other post on the same network: the first one went out 35 minutes after another reel and got 26 views on Instagram (cause not proven).
 
 ## Holding to the end and being sent (new videos only)
 Check every new script against these before drawing it. Videos already made stay as they are.
