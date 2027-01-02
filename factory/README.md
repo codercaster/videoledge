@@ -121,6 +121,9 @@ Measured on 31 Dec 2026, 12 videos on Instagram and TikTok, average time watched
 ## Test: a reason to send it
 In each daily run, one of the new teaching videos ends with a line to send it to someone, instead of the usual end card. Use `cta`, for example `{"vo": "Send this to a friend who streams.", "l1": "SEND IT TO", "l2": "A STREAMER", "btn": "SHARE"}`. Name the exact person that problem belongs to. Write `"test": "send"` in its entry. Finished videos stay as they are. After five of them have more than 48 hours, compare shares, comments and time watched with the others, and write the result here.
 
+## The invitation comes first (from a reel heard in full on 2 Jan 2027)
+Decide what the viewer should do before writing the video: comment, send, follow or get the guide. Then build the problem so that this is the natural next step, instead of gluing a request to the end. Example: a video about one wrong setting, whose full list is in the guide. Never promise what the guide does not have.
+
 ## Shorts method (from a long interview with Jenny Hoyos, read in full on 2 Jan 2027)
 Source: youtube.com/watch?v=As7abwNhG7Y (2023). Her audience is young and wants entertainment, ours is working technicians: take the structure, not the themes. Her numbers are her own claims.
 Write in this order: the first line, then the last line, then the second line, then the middle.
