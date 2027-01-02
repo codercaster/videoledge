@@ -121,6 +121,20 @@ Measured on 31 Dec 2026, 12 videos on Instagram and TikTok, average time watched
 ## Test: a reason to send it
 In each daily run, one of the new teaching videos ends with a line to send it to someone, instead of the usual end card. Use `cta`, for example `{"vo": "Send this to a friend who streams.", "l1": "SEND IT TO", "l2": "A STREAMER", "btn": "SHARE"}`. Name the exact person that problem belongs to. Write `"test": "send"` in its entry. Finished videos stay as they are. After five of them have more than 48 hours, compare shares, comments and time watched with the others, and write the result here.
 
+## Shorts method (from a long interview with Jenny Hoyos, read in full on 2 Jan 2027)
+Source: youtube.com/watch?v=As7abwNhG7Y (2023). Her audience is young and wants entertainment, ours is working technicians: take the structure, not the themes. Her numbers are her own claims.
+Write in this order: the first line, then the last line, then the second line, then the middle.
+1. First line and first picture: must work as the title and thumbnail of a long video, and be clear with the sound off. Words a ten-year-old knows.
+2. Second line: say what will be seen at the end ("By the end, this echo is gone."). Lines 1 and 2 together take about 3 seconds.
+3. No "let's start", no pause line. The next line already does something.
+4. Middle: every line is a "but" or a "therefore" of the line before. If two lines only join with "and then", cut one or change it.
+5. Something on screen must be closing in on the end: steps left, a meter, a timer.
+6. Last line is the result, and the video stops right there. Keep the promise, and if there is a true small surprise, put it there.
+Networks: she found TikTok wants 10 to 20 seconds, dense; YouTube wants slower and more story, about 34 seconds; Instagram wants it clear with no sound and easy to send. Ours go to all three, so stay under 20 seconds.
+
+## Test: stop on the fix
+Our end card takes the last 2 to 3 seconds of a 13 second video, after the answer is already given. In each daily run, one new teaching video has `"ending": "cut"` in its entry: no end card, the video stops on the fix. Write `"test": "cut"` too. Never on the same video as the "send" test. The invitation to follow goes in the caption. After five with more than 48 hours, compare time watched with the others and write the result here. Finished videos stay as they are.
+
 ## Formats
 Reels only. Every new video has a `format` in library.json; a video without one is `problem`.
 | format | what it is |

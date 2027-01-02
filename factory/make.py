@@ -3,7 +3,7 @@ from scipy.signal import resample_poly
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 LIB={f"{v['n']:02d}-{v['id']}":v for v in json.load(open('library.json'))}
 CTA=dict(vo='Follow for one fix every day.',l1='ONE FIX',l2='EVERY DAY',btn='FOLLOW')
-V={k:dict(pal=v['pal'],s=[dict(a={},b=s.get('a') or {},badge=None)|{q:x for q,x in s.items() if x is not None} for s in v['scenes']],cta=CTA|(v.get('cta') or {}),n=v['n']) for k,v in LIB.items()}
+V={k:dict(pal=v['pal'],s=[dict(a={},b=s.get('a') or {},badge=None)|{q:x for q,x in s.items() if x is not None} for s in v['scenes']],cta=CTA|(v.get('cta') or {}),cut=v.get('ending')=='cut',n=v['n']) for k,v in LIB.items()}
 from playwright.sync_api import sync_playwright
 SR=48000; mode=sys.argv[1]; want=sys.argv[2].split(',') if len(sys.argv)>2 else None
 ids=[i for i in V if want is None or i.split('-',1)[1] in want or i.split('-',1)[0] in want]
@@ -18,9 +18,9 @@ def voice(n,t):
         a,s=K.create(t,voice=VOICE,speed=1.12,lang='en-us');i=np.where(abs(a)>.012)[0];a=a[max(0,i[0]-200):i[-1]+1500];sf.write(f,a,s);open(tf,'w').write(t)
     a,s=sf.read(f);return resample_poly(a,2,1)
 def build(i):
-    s=V[i];vs=[voice(f'{i}-{k}',q['vo']) for k,q in enumerate(s['s'])]+[voice(f'{i}-cta',s['cta']['vo'])]
+    s=V[i];vs=[voice(f'{i}-{k}',q['vo']) for k,q in enumerate(s['s'])]+([] if s['cut'] else [voice(f'{i}-cta',s['cta']['vo'])])
     t=[0];st=[]
-    for k,a in enumerate(vs): st.append(t[-1]+(.1 if k==0 else .16)); t.append(st[-1]+len(a)/SR+(.22 if k<len(vs)-1 else .75))
+    for k,a in enumerate(vs): st.append(t[-1]+(.1 if k==0 else .16)); t.append(st[-1]+len(a)/SR+(.22 if k<len(vs)-1 else .45 if s['cut'] else .75))
     return dict(pal=s['pal'],s=s['s'],cta=s['cta'],t=t[:-1],end=round(t[-1]*30)/30),vs,st
 def mix(i,spec,vs,st):
     N=int(spec['end']*SR);rng=np.random.default_rng(V[i]['n']);T=lambda d:np.arange(int(d*SR))/SR;vo=np.zeros(N);fx=np.zeros(N);mu=np.zeros(N)
@@ -59,4 +59,5 @@ with sync_playwright() as p:
             f.stdin.close();assert f.wait()==0;os.replace(tmp,f'../videos/{i}.mp4');subprocess.run(['ffmpeg','-y','-v','error','-ss','1.6','-i',f'../videos/{i}.mp4','-frames:v','1','-vf','scale=432:-2','-q:v','4',f'../videos/{i}.jpg'],check=True);print(i,spec['end'],'s ok',flush=True)
     if sheet:
         import cv2
+        W=max(x.shape[1] for x in sheet);sheet=[np.pad(x,((0,0),(0,W-x.shape[1]),(0,0))) for x in sheet]
         for n in range(0,len(sheet),5): cv2.imwrite(f'sheet{n//5}.jpg',np.vstack(sheet[n:n+5]))
